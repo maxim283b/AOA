@@ -1,6 +1,6 @@
 """Recompute published results without model or network access."""
 
-from evaluation import (
+from src.evaluation import (
     RESULTS,
     SWE_RESULTS,
     SWE_SEARCH,
@@ -8,14 +8,14 @@ from evaluation import (
     read_csv,
     read_json,
 )
-from evaluation.first_run import verify_first_run
-from evaluation.repeats import (
+from src.evaluation.first_run import verify_first_run
+from src.evaluation.repeats import (
     SWE_EVENTS,
     TERMINAL_EVENTS,
     analyze,
     summarize_events,
 )
-from evaluation.transfer import TRANSFER, transfer_report
+from src.evaluation.transfer import TRANSFER, transfer_report
 
 
 def benchmark_report(name, folder, plan, mechanisms):

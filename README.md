@@ -25,7 +25,7 @@ terminal_to_swe
   TB_H2: [19, 17, 22] = 58/120
 ```
 
-[Повторный поиск на SWE-bench Pro](swe/README.md) требует Docker, данных бенчмарка и платного доступа к моделям. Для Terminal-Bench и перекрёстных тестов доступны выгрузки и код анализа. Полная среда запуска этих серий и сырые журналы в репозиторий не входят.
+[Повторный поиск на SWE-bench Pro](src/README.md) требует Docker, данных бенчмарка и платного доступа к моделям. Для Terminal-Bench и перекрёстных тестов доступны выгрузки и код анализа. Полная среда запуска этих серий и сырые журналы в репозиторий не входят.
 
 ## Что сравнивали
 
@@ -57,8 +57,9 @@ terminal_to_swe
 
 ## Код и данные
 
-- [Инструкции оптимизатора](swe/experiments/autosaddler_reproduction/opencode_prompt_pack.py), [патч AutoSaddler](swe/improved_v2/autosaddler-v2-extension.patch) и [схемы алгоритмов](diagrams/).
-- [Расчёт метрик](evaluation/), [сводка по 720 основным оценкам](results/summary.json) и [сводка по 480 перекрёстным оценкам](results/transfer/summary.json).
+- [SWE-bench Pro](src/swe_bench/), [Terminal-Bench 2](src/terminal_bench/) и [общий адаптер OpenCode](src/experiments/autosaddler_reproduction/).
+- [Инструкции оптимизатора](src/experiments/autosaddler_reproduction/opencode_prompt_pack.py), [патч AutoSaddler](src/swe_bench/autosaddler-v2-extension.patch) и [схемы алгоритмов](diagrams/).
+- [Расчёт метрик](src/evaluation/), [сводка по 720 основным оценкам](results/summary.json) и [сводка по 480 перекрёстным оценкам](results/transfer/summary.json).
 
 ## Лицензия
 

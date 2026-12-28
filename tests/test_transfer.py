@@ -1,7 +1,7 @@
 import unittest
 
-from evaluation import read_csv, read_json
-from evaluation.transfer import TRANSFER, summarize, transfer_report
+from src.evaluation import read_csv, read_json
+from src.evaluation.transfer import TRANSFER, summarize, transfer_report
 
 
 class TransferTests(unittest.TestCase):

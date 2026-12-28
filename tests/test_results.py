@@ -1,8 +1,8 @@
 import unittest
 
-from evaluation import SPEC, SWE_SEARCH, read_csv, read_json
-from evaluation.first_run import check_split, summarize
-from swe.improved_v2.paired import compare
+from src.evaluation import SPEC, SWE_SEARCH, read_csv, read_json
+from src.evaluation.first_run import check_split, summarize
+from src.swe_bench.paired import compare
 
 
 class PairedTest(unittest.TestCase):

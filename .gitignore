@@ -57,6 +57,6 @@ results/final_harness_experiment/staged-screening-*/method_runs/**/sessions/
 /research_program_dynamic_agent_patterns_ru.md
 
 # Machine-specific paths and model runs
-/swe/fullsource/host-lock.json
-/swe/results/
+/src/fullsource/host-lock.json
+/src/results/
 /tbv7/

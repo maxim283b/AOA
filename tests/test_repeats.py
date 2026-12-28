@@ -1,7 +1,7 @@
 import unittest
 
-from evaluation import RESULTS, SWE_RESULTS, read_csv, read_json
-from evaluation.repeats import analyze, summarize_events
+from src.evaluation import RESULTS, SWE_RESULTS, read_csv, read_json
+from src.evaluation.repeats import analyze, summarize_events
 from verify_results import full_report
 
 
