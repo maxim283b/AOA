@@ -9,6 +9,7 @@ from src.evaluation import (
     read_json,
 )
 from src.evaluation.comparisons import comparisons
+from src.evaluation.costs import verify_costs
 from src.evaluation.first_run import verify_first_run
 from src.evaluation.provenance import verify_provenance
 from src.evaluation.reflection import verify_reflection
@@ -57,6 +58,7 @@ def full_report():
 def verify():
     verify_first_run()
     report_search()
+    verify_costs()
     report = full_report()
     if report != read_json(RESULTS / "summary.json"):
         raise ValueError("Published three-repeat results differ")

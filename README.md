@@ -41,7 +41,7 @@ Qwen3.7 Plus решала задачи через [OpenCode](https://github.com/
 
 ## Как проверить результаты
 
-Для пересчёта по сохранённым данным достаточно Git и Python 3.12. Ключи API не нужны.
+Для пересчёта по сохранённым данным достаточно Git и Python 3.12. Ключи API не нужны. Скрипт сверяет оценки, [парные сравнения](results/transfer/), [разметку и решения H2](results/reflection/autosaddler/) и [стоимость поиска](results/costs/).
 
 ```sh
 git clone https://github.com/maxim283b/AOA.git
