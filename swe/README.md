@@ -51,7 +51,7 @@ diff results/improved_autosaddler_v2/counts.csv counts.local.csv
 
 Полный запуск требует доступа к обеим моделям, Docker с поддержкой Linux AMD64, исходного OpenCode 1.19.5, SDK и образов для сборки и проверки. В Git нет бинарных файлов, сырых журналов и данных [SWE-bench Pro](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro). В [fullsource](fullsource/) хранятся идентификаторы образов и образец параметров машины.
 
-Исходный запуск привязан к [контрольным суммам файлов](improved_v2/freeze.json) и Git-ревизии H0. Состояние адаптера на момент эксперимента доступно в [коммите 7c02a38](https://github.com/maxim283b/AutoHarness_NIR/tree/7c02a38efecac29246a9c2809868945f4ea1e8f2/swe). В текущей версии исправлен выбор инструкций для тестового режима. Контрольные суммы исходного опыта сохранены.
+Исходный запуск привязан к [контрольным суммам файлов](improved_v2/freeze.json) и Git-ревизии H0. Состояние адаптера на момент эксперимента доступно в [коммите 7c02a38](https://github.com/maxim283b/AOA/tree/7c02a38efecac29246a9c2809868945f4ea1e8f2/swe). В текущей версии исправлен выбор инструкций для тестового режима. Контрольные суммы исходного опыта сохранены.
 
 Зависимости образа оптимизатора для Linux AMD64 закреплены в [requirements.txt](operator_assets/jsonschema-linux-x64-py311/requirements.txt). Для сборки нужен локальный базовый образ `autoharness-pinned-base:20261112`. Пересборка меняет ID образа. Для новой серии зафиксируйте его в [optimizer_child_overlay.py](improved_v2/optimizer_child_overlay.py) до создания плана.
 
