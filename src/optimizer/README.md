@@ -18,11 +18,13 @@ H1 и H2 обозначают два режима одного оптимиза�
 
 ## Как проверить различия без вызовов моделей
 
-Установите [зависимости и патч](../README.md#тесты-без-вызовов-моделей). Из каталога `src` выполните команду ниже.
+Установите [зависимости и патч](../README.md#тесты-без-вызовов-моделей). Из каталога `src` запустите оба режима.
 
 ```sh
-PYTHONPATH="$PWD:$PWD/../third_party/AutoSaddler/src" python -m pytest -q \
-  experiments/autosaddler_reproduction/tests/test_improved_memory.py
+PYTHONPATH="$PWD:$PWD/../third_party/AutoSaddler/src" python -m pytest -v \
+  experiments/autosaddler_reproduction/tests/test_complete_protocol.py -k test_optimizer_modes
 ```
 
-Тест передаёт обоим режимам одну и ту же отклонённую попытку. Он проверяет, какие записи попали в следующий запрос и какую оценку гипотезы должен вернуть оптимизатор.
+[Тест](../experiments/autosaddler_reproduction/tests/test_complete_protocol.py) берёт настройки промптов из H1.yaml и H2.yaml. В каждом режиме AutoSaddler выполняет две итерации на синтетической задаче с заданными ответами моделей. При второй диагностике H2 получает запись о первой правке. В H1 дополнительного журнала нет.
+
+[Отдельный тест](../experiments/autosaddler_reproduction/tests/test_improved_memory.py) проверяет, попадает ли отклонённая попытка в следующий запрос и какую оценку гипотезы должен вернуть оптимизатор.

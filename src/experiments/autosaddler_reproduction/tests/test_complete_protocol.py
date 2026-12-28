@@ -14,16 +14,49 @@ from experiments.autosaddler_reproduction.engine import build, SmokeProvider
 from experiments.autosaddler_reproduction.optimizer_provider import Transport, structured_output_error
 
 
-def runtime(tmp_path):
-    package=Path(__file__).resolve().parents[1]
-    config=yaml.safe_load((package/'configs/smoke.yaml').read_text())
-    config['storage']['run_root']=str(tmp_path/'runs')
-    config['scenario']['settings'].update(benchmarks=['terminal_bench_2'],require_complete_optimization_stages=True,opencode_prompt_version=1)
-    config['optimization']['task_selection']['batch_size']=1
-    config['optimization']['budget']={'max_iterations':2,'max_rollouts':30}
-    config['optimization']['session_retries']=0
-    path=tmp_path/'config.yaml';path.write_text(yaml.safe_dump(config))
-    return build(path,'complete-fixture')
+def runtime(tmp_path, *, arm="H1"):
+    package = Path(__file__).resolve().parents[1]
+    config = yaml.safe_load((package / "configs/smoke.yaml").read_text())
+    source = package.parents[1] / "swe_bench" / f"{arm}.yaml"
+    settings = yaml.safe_load(source.read_text())["scenario"]["settings"]
+    config["scenario"]["settings"].update(
+        benchmarks=["terminal_bench_2"],
+        require_complete_optimization_stages=True,
+        opencode_prompt_version=settings["opencode_prompt_version"],
+        optimizer_model_name=settings["optimizer_model_name"],
+        improved_autosaddler_v2=settings["improved_autosaddler_v2"],
+    )
+    config["storage"]["run_root"] = str(tmp_path / "runs")
+    config["optimization"]["task_selection"]["batch_size"] = 1
+    config["optimization"]["budget"] = {"max_iterations": 2, "max_rollouts": 30}
+    config["optimization"]["session_retries"] = 0
+    path = tmp_path / "config.yaml"
+    path.write_text(yaml.safe_dump(config))
+    return build(path, "complete-fixture")
+
+
+@pytest.mark.parametrize("arm", ["H1", "H2"])
+def test_optimizer_modes(tmp_path, smoke_seed, arm):
+    """Check the actual input to the second diagnosis in each search mode."""
+    journals = []
+
+    class RecordingProvider(SmokeProvider):
+        async def run(self, request):
+            if request.spec.kind == "diagnose_patch":
+                files = request.spec.workspace_files
+                journals.append(files.get(".autosaddler/adaptive_memory/diagnose_patch.json"))
+            return await super().run(request)
+
+    run = runtime(tmp_path, arm=arm)
+    run.engine.provider = RecordingProvider()
+    assert run.engine.run().iterations == 2
+    assert require_complete_search(run.store, 2)["passed"]
+    if arm == "H1":
+        assert journals == [None, None]
+    else:
+        first, second = map(json.loads, journals)
+        assert first["records"] == []
+        assert [entry["iteration"] for entry in second["records"]] == [0]
 
 
 class FaultProvider(SmokeProvider):
