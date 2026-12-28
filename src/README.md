@@ -1,5 +1,6 @@
 # Код экспериментов
 
+- [ACE, GEPA и Reflexion](reflection/) — скрипты двух серий и проверка авторских реализаций.
 - [AutoSaddler V2](optimizer/) — исходный алгоритм и отличия H2.
 - [SWE-bench Pro](swe_bench/) — поиск, запуск OpenCode и проверка патчей.
 - [Terminal-Bench 2](terminal_bench/) — интеграция с Harbor и проверка результатов.
