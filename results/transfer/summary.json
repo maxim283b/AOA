@@ -51,6 +51,24 @@
         14
       ],
       "total_solved": 53
+    },
+    "SWE_H1-H0": {
+      "wins": 8,
+      "losses": 17,
+      "delta_pp": -7.5,
+      "ci95_pp": [
+        -16.67,
+        0.83
+      ]
+    },
+    "SWE_H2-H0": {
+      "wins": 10,
+      "losses": 13,
+      "delta_pp": -2.5,
+      "ci95_pp": [
+        -10.83,
+        5.83
+      ]
     }
   }
 }

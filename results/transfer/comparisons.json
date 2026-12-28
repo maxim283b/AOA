@@ -1,0 +1,122 @@
+[
+  {
+    "family": "direct",
+    "contrast": "TB H2-H1",
+    "p": 0.0631103515625,
+    "holm": 0.378662109375
+  },
+  {
+    "family": "direct",
+    "contrast": "TB H2-H0",
+    "p": 0.1085205078125,
+    "holm": 0.5426025390625
+  },
+  {
+    "family": "direct",
+    "contrast": "SWE H1-H0",
+    "p": 0.2734375,
+    "holm": 1
+  },
+  {
+    "family": "direct",
+    "contrast": "SWE H2-H0",
+    "p": 0.63671875,
+    "holm": 1
+  },
+  {
+    "family": "direct",
+    "contrast": "SWE H2-H1",
+    "p": 0.806640625,
+    "holm": 1
+  },
+  {
+    "family": "direct",
+    "contrast": "TB H1-H0",
+    "p": 1.0,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "SWE TB_H1-H0",
+    "p": 0.00390625,
+    "holm": 0.0546875
+  },
+  {
+    "family": "transfer",
+    "contrast": "SWE TB_H1-H2",
+    "p": 0.0625,
+    "holm": 0.8125
+  },
+  {
+    "family": "transfer",
+    "contrast": "TB SWE_H1-H1",
+    "p": 0.0751953125,
+    "holm": 0.90234375
+  },
+  {
+    "family": "transfer",
+    "contrast": "SWE TB_H1-H1",
+    "p": 0.091796875,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "TB SWE_H1-H0",
+    "p": 0.15234375,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "TB SWE_H2-H2",
+    "p": 0.1795654296875,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "SWE TB_H2-H0",
+    "p": 0.1826171875,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "SWE TB_H2-TB_H1",
+    "p": 0.1875,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "TB SWE_H2-SWE_H1",
+    "p": 0.24365234375,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "TB SWE_H2-H1",
+    "p": 0.57733154296875,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "SWE TB_H2-H2",
+    "p": 0.63671875,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "TB SWE_H2-H0",
+    "p": 0.70703125,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "SWE TB_H2-H1",
+    "p": 1.0,
+    "holm": 1
+  },
+  {
+    "family": "transfer",
+    "contrast": "TB SWE_H1-H2",
+    "p": 1.0,
+    "holm": 1
+  }
+]

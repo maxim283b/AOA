@@ -8,6 +8,7 @@ from src.evaluation import (
     read_csv,
     read_json,
 )
+from src.evaluation.comparisons import comparisons
 from src.evaluation.first_run import verify_first_run
 from src.evaluation.provenance import verify_provenance
 from src.evaluation.reflection import verify_reflection
@@ -61,6 +62,12 @@ def verify():
     transfer = transfer_report()
     if transfer != read_json(TRANSFER / "summary.json"):
         raise ValueError("Published transfer results differ")
+    tests = list(comparisons())
+    if tests != read_json(TRANSFER / "comparisons.json"):
+        raise ValueError("Paired tests differ from the published results")
+    print(
+        f"{len(tests)} paired comparisons, minimum Holm p = {min(t['holm'] for t in tests):.4f}"
+    )
     for name, stats in {**report, **transfer}.items():
         print(name)
         for label, values in stats.items():

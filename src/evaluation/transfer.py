@@ -2,7 +2,7 @@
 
 from itertools import product
 
-from . import ROOT, SWE_RESULTS, SWE_SEARCH, read_csv, read_json
+from . import ROOT, SWE_RESULTS, SWE_SEARCH, TERMINAL_RESULTS, read_csv, read_json
 from .repeats import REPEATS, paired
 
 TRANSFER = ROOT / "results/transfer"
@@ -23,22 +23,40 @@ def summarize(rows, key, tasks, arms):
     return report
 
 
-def transfer_report():
-    tasks = read_json(SWE_SEARCH / "plan.json")["test"]
-    swe = read_csv(TRANSFER / "terminal_to_swe.csv")
-    tb = read_csv(TRANSFER / "swe_to_terminal.csv")
-    on_swe = summarize(swe, "task_id", tasks, ("TB_H1", "TB_H2"))
-    on_tb = summarize(tb, "task_number", map(str, range(1, 41)), ("SWE_H1", "SWE_H2"))
-
-    # Only the SWE export has the task IDs needed to join historical controls.
+def compare_baseline(folder, tasks, rows, arms):
+    report = summarize(rows, "task_id", tasks, arms)
     baseline = {
         (r["repeat"], r["task_id"]): int(r["score"])
-        for r in read_csv(SWE_RESULTS / "runs.csv")
+        for r in read_csv(folder / "runs.csv")
         if r["variant"] == "H0"
     }
-    for arm in ("TB_H1", "TB_H2"):
-        scores = {(r["repeat"], r["task_id"]): int(r[arm]) for r in swe}
-        on_swe[f"{arm}-H0"] = paired(
+    for arm in arms:
+        scores = {(r["repeat"], r["task_id"]): int(r[arm]) for r in rows}
+        report[f"{arm}-H0"] = paired(
             [[scores[r, t] - baseline[r, t] for r in REPEATS] for t in tasks]
         )
-    return {"terminal_to_swe": on_swe, "swe_to_terminal": on_tb}
+    return report
+
+
+def transfer_report():
+    swe = read_csv(TRANSFER / "terminal_to_swe.csv")
+    tb = read_csv(TRANSFER / "swe_to_terminal.csv")
+    numbering = {(r["task_number"], r["task_id"]) for r in tb}
+    if len(numbering) != 40 or {n for n, _ in numbering} != set(map(str, range(1, 41))):
+        raise ValueError(
+            "Terminal task numbers must map to the same IDs in all repeats"
+        )
+    return {
+        "terminal_to_swe": compare_baseline(
+            SWE_RESULTS,
+            read_json(SWE_SEARCH / "plan.json")["test"],
+            swe,
+            ("TB_H1", "TB_H2"),
+        ),
+        "swe_to_terminal": compare_baseline(
+            TERMINAL_RESULTS,
+            read_json(TERMINAL_RESULTS / "plan.json")["test"],
+            tb,
+            ("SWE_H1", "SWE_H2"),
+        ),
+    }
