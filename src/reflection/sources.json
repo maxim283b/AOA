@@ -1,0 +1,33 @@
+{
+  "ace": {
+    "repository": "https://github.com/ace-agent/ace.git",
+    "commit": "82709de050e1db6e6ef2f07bcb0393560b94992a",
+    "files": "launch/repeat2/ace.sha256.json"
+  },
+  "gepa": {
+    "repository": "https://github.com/gepa-ai/gepa.git",
+    "commit": "a1c0d0339aaac1b547448c3b7f0aa7eab63ecc47",
+    "files": {
+      "src/gepa/api.py": "bb984286a4dcd9b873860fba5544f6136fa1541f13b3d6ad3064df07c6a5379b",
+      "src/gepa/core/engine.py": "96779c98be8568eeb3899044cb37b0fb87d07a91af2979403dff2a7b6eeba365",
+      "src/gepa/core/state.py": "f21787b1afdf50a2a042b74f8fcbac3cf4ce19d32e967c84abbfab575338628d",
+      "src/gepa/core/result.py": "92b5a65d50426ca4e75362311dd039a2ff308d6eadb0ae88c509949116b73d7a",
+      "src/gepa/strategies/instruction_proposal.py": "5abcc658ec1377af15106f7f3bd7522b4c838872bd757dfd0e2bc39e61e144a8",
+      "src/gepa/proposer/reflective_mutation/reflective_mutation.py": "674d595763c66d4c8d089d1edba14e48ef7ace1dc469fead6304c2325d350dfb",
+      "src/gepa/proposer/reflective_mutation/reflection_lm.py": "abb6f756bfe5b4104d8e3607395f6462e9c9270ede392b949ef13701fae17fed",
+      "src/gepa/lm.py": "8b79522fb43db12c931da5145e0a98584aaad8eb560aeefc48134c00a0de20b1"
+    }
+  },
+  "reflexion": {
+    "repository": "https://github.com/noahshinn/reflexion.git",
+    "commit": "218cf0ef1df84b05ce379dd4a8e47f17766733a0",
+    "files": {
+      "alfworld_runs/generate_reflections.py": "d7fbe4af7ff21ce9bc73ad2bcf16bf265682d1fb3554dc62985f3ada09997ef7",
+      "alfworld_runs/reflexion_few_shot_examples.txt": "5040995a3cdc88bce30fa26bec3ca4875ced8db98b7b2859f5c1614deec716e7",
+      "alfworld_runs/alfworld_trial.py": "fd5ca08e13baed73d65d3c3b156ad4f1e82f94afc72444c53d45cbd208efc6a7",
+      "alfworld_runs/utils.py": "581cbd0eb677e8b535bb98bd2f7ef2a6c3d6fd7db71e261f1e93fa95844709a8",
+      "alfworld_runs/main.py": "847b7b5eb8a374f5a2220a7e371089ab71d8ecea1484eeab03e5acafded864e0",
+      "alfworld_runs/env_history.py": "b41ee4eacbdb6f98b136f88ae2051de4bb65b583742c952ff100230090c87d0e"
+    }
+  }
+}
