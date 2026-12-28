@@ -1,0 +1,22 @@
+{
+  "H1": {
+    "optimizer": "opencode-go/glm-5.3",
+    "solver": "opencode-go/qwen3.7-plus",
+    "improved_autosaddler_v2": false,
+    "iterations": 6,
+    "batch_size": 8,
+    "selection_seed": 20261122,
+    "acceptance": "matched_valid_non_decreasing",
+    "validation": "full_on_accept"
+  },
+  "H2": {
+    "optimizer": "opencode-go/glm-5.3",
+    "solver": "opencode-go/qwen3.7-plus",
+    "improved_autosaddler_v2": true,
+    "iterations": 6,
+    "batch_size": 8,
+    "selection_seed": 20261122,
+    "acceptance": "matched_valid_non_decreasing",
+    "validation": "full_on_accept"
+  }
+}

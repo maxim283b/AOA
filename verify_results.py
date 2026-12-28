@@ -15,6 +15,7 @@ from src.evaluation.repeats import (
     analyze,
     summarize_events,
 )
+from src.evaluation.search import report_search
 from src.evaluation.transfer import TRANSFER, transfer_report
 
 
@@ -51,6 +52,7 @@ def full_report():
 
 def verify():
     verify_first_run()
+    report_search()
     report = full_report()
     if report != read_json(RESULTS / "summary.json"):
         raise ValueError("Published three-repeat results differ")
