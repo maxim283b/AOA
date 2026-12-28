@@ -68,11 +68,11 @@ python3 verify_results.py
 python3 -m unittest discover -s tests
 ```
 
-[Скрипт](verify_results.py) подсчитывает отмеченные в разметке случаи и результаты двух серий ACE, GEPA и Reflexion (269 циклов, 474 попытки). Для AutoSaddler он сопоставляет патчи с описаниями на SWE, восстанавливает 24 шага поиска по 656 оценкам и сверяет 1 200 тестовых запусков.
+[Скрипт](verify_results.py) сверяет разметку 107 ответов и сопоставляет ошибки на 14 общих задачах. Для AutoSaddler он проверяет связь патчей с описаниями на SWE, восстанавливает 24 шага поиска по 656 оценкам и сверяет 1 200 тестовых запусков.
 
 | Эксперимент | Код и параметры | Данные |
 |---|---|---|
-| ACE, GEPA и Reflexion | [Авторские версии и адаптация к OpenCode](src/reflection/) | [Запуски](results/reflection/cycles.csv) · [Разметка](results/reflection/screen_labels.csv) |
+| ACE, GEPA и Reflexion | [Авторские версии и адаптация к OpenCode](src/reflection/) | [Разметка](results/reflection/screen_labels.csv) · [Оценки попыток](results/reflection/cycles.csv) |
 | AutoSaddler на SWE | [H1](src/swe_bench/H1.yaml) · [H2](src/swe_bench/H2.yaml) | [Оценки](results/swe_bench/search_scores.csv) · [Отбор](results/swe_bench/iterations.csv) |
 | AutoSaddler на Terminal | [H1 и H2](src/terminal_bench/protocol.json) | [Оценки](results/terminal_bench/search_scores.csv) · [Отбор](results/terminal_bench/iterations.csv) |
 | Оценка на новых задачах | [Расчёт метрик](src/evaluation/) | [Основные тесты](results/summary.json) · [Перенос](results/transfer/summary.json) |

@@ -17,12 +17,11 @@ class ReflectionTests(unittest.TestCase):
         self.assertEqual(sum(r["executions"] for r in rows.values()), 474)
 
     def test_intermediate_success_is_not_final_ace_success(self):
-        stats = report()["cycles"]["2/swe/ace"]
-        self.assertEqual(
-            (stats["first"], stats["final"], stats["gained"], stats["lost"]),
-            (13, 14, 3, 2),
-        )
-        self.assertEqual(stats["solved_before_curator"], 3)
+        rows = read_csv(DATA / "cycles.csv")
+        row = next(r for r in rows if r["method"] == "ace" and r["attempts"] == "0 1 0")
+        row["final"] = "1"
+        with self.assertRaisesRegex(ValueError, "Invalid selected score"):
+            task_summary(rows)
 
     def test_duplicate_cycle_does_not_replace_missing_task(self):
         rows = read_csv(DATA / "cycles.csv")

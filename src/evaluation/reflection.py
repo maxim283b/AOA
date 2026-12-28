@@ -1,4 +1,4 @@
-"""Rebuild task outcomes and the retrospective response audit separately."""
+"""Validate archived cycles and summarize reflection errors."""
 
 from collections import Counter, defaultdict
 from hashlib import sha256
@@ -42,19 +42,9 @@ def task_summary(rows):
         count = int(row["reflections"])
         if series == "1" and count:
             answers[task + method[0]] = METHODS[method]
-        stats = totals[f"{series}/{bench}/{method}"]
-        first = int(scores[0])
-        stats.update(
-            tasks=1,
-            executions=len(scores),
-            reflections=count,
-            first=first,
-            final=int(final),
-            gained=int(first == 0 and final == "1"),
-            lost=int(first == 1 and final == "0"),
+        totals[f"{series}/{bench}/{method}"].update(
+            tasks=1, executions=len(scores), reflections=count
         )
-        if method == "ace" and series == "2" and not first and final == "1":
-            stats["solved_before_curator"] += int("1" in scores[1:-1])
     if expected:
         raise ValueError(f"Missing cycles: {sorted(expected)}")
     return dict(totals), answers
@@ -136,9 +126,6 @@ def verify_reflection():
     result = report()
     if result != read_json(DATA / "summary.json"):
         raise ValueError("Reflection totals differ from the published summary")
-    print("Reflection cycles on train (first -> final)")
-    for key, row in sorted(result["cycles"].items()):
-        print(f"  {key}: {row['first']} -> {row['final']} / {row['tasks']}")
     print("Retrospective audit (direct contradictions, grounding concerns / replies)")
     for key, row in sorted(result["first_series_audit"].items()):
         print(f"  {key}: {row['direct']}, {row['grounding']} / {row['answers']}")
