@@ -1,0 +1,17 @@
+id,task,phase,score,reads
+T20,prove-plus-comm,pre,1.0,
+T20,prove-plus-comm,post,1.0,
+T20,cobol-modernization,pre,1.0,
+T20,cobol-modernization,post,1.0,
+T20,bn-fit-modify,pre,0.0,
+T20,bn-fit-modify,post,1.0,completed:csv completed:csv completed:csv
+T20,mteb-retrieve,pre,0.0,
+T20,mteb-retrieve,post,0.0,
+T20,tune-mjcf,pre,1.0,
+T20,tune-mjcf,post,1.0,
+T20,fix-ocaml-gc,pre,1.0,
+T20,fix-ocaml-gc,post,1.0,
+T20,raman-fitting,pre,0.0,error:dat
+T20,raman-fitting,post,0.0,completed:dat
+T20,chess-best-move,pre,0.0,
+T20,chess-best-move,post,0.0,

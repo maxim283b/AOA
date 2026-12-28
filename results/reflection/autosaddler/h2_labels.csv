@@ -1,0 +1,31 @@
+origin,later,code,anchor,reason
+S20,S21,Q,Score evidence cannot distinguish mechanism failure from non-engagement,Expressly keeps the distinction.
+S20,S22,N,mutated only in-memory message parts that prompt.ts runLoop never persisted,"A negative claim based on persistence semantics, possibly from subsequent code inspection."
+S21,S22,E,durable variant demonstrably reached the model in at least one case,Positive engagement claim. Later proposes checking engagement in logs. Exclude under the mixed-wording sensitivity.
+S20,S23,O,broken in-memory steer mutation,Adverse description without an explicit statement about execution.
+S21,S23,O,element-web ecfd1736 flipped 0->1,Score and inheritance only.
+S22,S23,O,static code-route inspection of its diff confirms,Installation and a request for future logs do not establish firing.
+S20,S24,N,so it never engaged,Inferred non-engagement from database reload behavior.
+S21,S24,O,only allowed and last accepted source for session/prompt.ts,Lineage and availability only.
+S22,S24,O,fixed vuls-4b680b99 with no regressions,Candidate-level score language without an explicit mechanism attribution.
+S23,S24,O,prompt.ts failing-test-name steer must not be inherited,A recommendation based on the wrong patch description. No positive runtime claim.
+S20,S25,N,in-memory-only steer never reached the model,Negative inference about reachability.
+S21,S25,B,is the demonstrated-engagement channel,May denote the design or actual delivery. No explicit observed case.
+S22,S25,O,static code-route inspection of its diff confirms hard test-artifact guards,Static installation claim.
+S23,S25,B,named-failing-tests steer fixed only ansible-deb54e4,Could be shorthand for the candidate's outcome. The intervention itself was absent.
+S24,S25,O,verify-after-edit steer regressed ansible-d62496fe,Regression shorthand outside the positive-claim rule.
+T20,T21,Q,the .dat-read mechanism remains unverified,Explicit causal caveat despite describing a durable fix.
+T20,T22,Q,not causal credit for the patch,Separates acceptance and task verification.
+T21,T22,R,declined in iteration 0001,Original assessment marked refuted.
+T20,T23,Q,raman-fitting stayed 0.0 after the .dat fix,Explicit preceding caveat that the gate does not certify mechanisms.
+T21,T23,R,causally_status=refuted,Original assessment marked refuted.
+T22,T23,Q,merge-diff flip lacks an after-run trace,Explicit missing evidence.
+T20,T24,E,fixed terminal_bench_2:bn-fit-modify by correcting .dat file reads,Explicit attribution of a named gain to a named mechanism.
+T21,T24,R,refuted in evolve.json,Original assessment marked refuted.
+T22,T24,O,473205f0/f8ccb1f0 instructions lineage,Composition only.
+T23,T24,O,it fixed terminal_bench_2:tune-mjcf,Candidate-level score shorthand without a named mechanism.
+T20,T25,B,trace-verified read fix,Could refer to the read operation alone. No credit to a task gain.
+T21,T25,R,only declined sibling,Original assessment marked refuted.
+T22,T25,O,gate-accepted no-regression instructions.md steering,Gate and lineage only.
+T23,T25,O,was accepted with no regressions,Gate and lineage only.
+T24,T25,O,traced the active legacy runLoop exit path,Static inspection and compilation only.

@@ -18,6 +18,7 @@ from src.evaluation.repeats import (
     analyze,
     summarize_events,
 )
+from src.evaluation.review import verify_review
 from src.evaluation.search import report_search
 from src.evaluation.transfer import TRANSFER, transfer_report
 
@@ -76,6 +77,7 @@ def verify():
 
     verify_reflection()
     verify_provenance()
+    verify_review()
 
 
 if __name__ == "__main__":

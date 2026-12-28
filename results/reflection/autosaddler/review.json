@@ -1,0 +1,55 @@
+{
+  "agreement": {
+    "lessons": 85,
+    "responses": 24,
+    "author_flags": 26,
+    "automatic_flags": 12,
+    "binary": 62,
+    "agreed": 52,
+    "both_flagged": 11,
+    "both_clear": 41,
+    "kappa": 0.588
+  },
+  "protocol_f": {
+    "complete": 65,
+    "replies": 41,
+    "checkable": 40,
+    "observed": {
+      "F1": {
+        "ace": [
+          "swe20"
+        ]
+      },
+      "F2": {
+        "reflexion": [
+          "tb21"
+        ]
+      }
+    },
+    "recurring": []
+  },
+  "reuse": {
+    "pairs": 30,
+    "uncertain": 26,
+    "origins": 9,
+    "decisions": 10,
+    "explicit": [
+      "S21-S22",
+      "T20-T24"
+    ],
+    "borderline": 3,
+    "full_evidence": {
+      "S21-S22": 655
+    }
+  },
+  "cases": {
+    "reminder_markers": 0,
+    "warnings": 2,
+    "improved": [
+      "bn-fit-modify"
+    ],
+    "dat_reads": [
+      "raman-fitting"
+    ]
+  }
+}
