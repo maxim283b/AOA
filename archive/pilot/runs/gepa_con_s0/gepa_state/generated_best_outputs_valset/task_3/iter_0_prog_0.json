@@ -1,5 +1,0 @@
-{
-    "task_id": 554,
-    "final_code": "def Split(numbers):\n    return [num for num in numbers if num % 2 != 0]",
-    "final_pass": true
-}
