@@ -5,10 +5,10 @@ from evaluation.first_run import verify_first_run
 from evaluation.repeats import (
     SWE_EVENTS,
     TERMINAL_EVENTS,
-    VARIANTS,
     analyze,
     summarize_events,
 )
+from evaluation.transfer import TRANSFER, transfer_report
 
 
 def benchmark_report(name, folder, plan, mechanisms):
@@ -46,19 +46,14 @@ def verify():
     report = full_report()
     if report != read_json(FULL / "summary.json"):
         raise ValueError("Published three-repeat results differ")
-    for name, stats in report.items():
+    transfer = transfer_report()
+    if transfer != read_json(TRANSFER / "summary.json"):
+        raise ValueError("Published transfer results differ")
+    for name, stats in {**report, **transfer}.items():
         print(name)
-        for h in VARIANTS:
-            result = stats[h]
-            usage = result["usage"]
-            print(
-                f"{h}: {result['solved']} = {result['total_solved']}/120, "
-                f"{usage['total_tokens']} tokens in {usage['runs']} matched runs"
-            )
-        for event, counts in stats["events"].items():
-            print(f"{event}: {counts}")
-        for pair in ("H1-H0", "H2-H0", "H2-H1"):
-            print(f"{pair}: {stats[pair]}")
+        for label, values in stats.items():
+            if "solved" in values:
+                print(f"  {label}: {values['solved']} = {values['total_solved']}/120")
 
 
 if __name__ == "__main__":

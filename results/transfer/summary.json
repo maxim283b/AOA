@@ -1,0 +1,56 @@
+{
+  "terminal_to_swe": {
+    "TB_H1": {
+      "solved": [
+        23,
+        20,
+        21
+      ],
+      "total_solved": 64
+    },
+    "TB_H2": {
+      "solved": [
+        19,
+        17,
+        22
+      ],
+      "total_solved": 58
+    },
+    "TB_H1-H0": {
+      "wins": 15,
+      "losses": 3,
+      "delta_pp": 10.0,
+      "ci95_pp": [
+        4.17,
+        16.67
+      ]
+    },
+    "TB_H2-H0": {
+      "wins": 9,
+      "losses": 3,
+      "delta_pp": 5.0,
+      "ci95_pp": [
+        -0.83,
+        10.83
+      ]
+    }
+  },
+  "swe_to_terminal": {
+    "SWE_H1": {
+      "solved": [
+        15,
+        14,
+        18
+      ],
+      "total_solved": 47
+    },
+    "SWE_H2": {
+      "solved": [
+        17,
+        22,
+        14
+      ],
+      "total_solved": 53
+    }
+  }
+}
