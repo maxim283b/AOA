@@ -6,7 +6,7 @@ from swe.improved_v2.export_counts import LABELS
 from swe.improved_v2.paired import compare
 from swe.improved_v2.prepare_plan import verify_plan
 
-from . import RESULTS, SPEC, read_csv, read_json
+from . import SPEC, SWE_SEARCH, read_csv, read_json
 
 
 def check_split(manifest, tasks):
@@ -57,24 +57,24 @@ def summarize(rows, counts, tasks):
 
 
 def verify_first_run():
-    plan = read_json(RESULTS / "plan.json")
+    plan = read_json(SWE_SEARCH / "plan.json")
     tasks = plan["test"]
     check_split(read_json(SPEC / "manifest.json"), tasks)
     ids = plan["candidate_ids"]
     if ids["H2_original"] != ids["H0"] or ids["H2_alternative"] == ids["H0"]:
         raise ValueError("Unexpected H2 selection")
     for arm, key in (("H1", "H1"), ("H2", "H2_original")):
-        selection = read_json(RESULTS / arm / "complete.json")
+        selection = read_json(SWE_SEARCH / arm / "complete.json")
         if (
             selection["candidate_id"] != ids[key]
             or selection["completed_iterations"] != 6
         ):
             raise ValueError(f"Unexpected selection for {arm}")
 
-    rows = read_csv(RESULTS / "paired-40.csv")
-    counts = read_csv(RESULTS / "counts.csv")
+    rows = read_csv(SWE_SEARCH / "paired-40.csv")
+    counts = read_csv(SWE_SEARCH / "counts.csv")
     report = summarize(rows, counts, tasks)
-    saved = read_json(RESULTS / "analysis.json")
+    saved = read_json(SWE_SEARCH / "analysis.json")
     for key, value in {**report, "candidate_ids": ids}.items():
         if value != saved[key]:
             raise ValueError(f"Published analysis differs at {key}")

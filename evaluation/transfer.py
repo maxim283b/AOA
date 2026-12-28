@@ -2,7 +2,7 @@
 
 from itertools import product
 
-from . import FULL, RESULTS, ROOT, read_csv, read_json
+from . import ROOT, SWE_RESULTS, SWE_SEARCH, read_csv, read_json
 from .repeats import REPEATS, paired
 
 TRANSFER = ROOT / "results/transfer"
@@ -24,7 +24,7 @@ def summarize(rows, key, tasks, arms):
 
 
 def transfer_report():
-    tasks = read_json(RESULTS / "plan.json")["test"]
+    tasks = read_json(SWE_SEARCH / "plan.json")["test"]
     swe = read_csv(TRANSFER / "terminal_to_swe.csv")
     tb = read_csv(TRANSFER / "swe_to_terminal.csv")
     on_swe = summarize(swe, "task_id", tasks, ("TB_H1", "TB_H2"))
@@ -33,7 +33,7 @@ def transfer_report():
     # Only the SWE export has the task IDs needed to join historical controls.
     baseline = {
         (r["repeat"], r["task_id"]): int(r["score"])
-        for r in read_csv(FULL / "runs.csv")
+        for r in read_csv(SWE_RESULTS / "runs.csv")
         if r["variant"] == "H0"
     }
     for arm in ("TB_H1", "TB_H2"):

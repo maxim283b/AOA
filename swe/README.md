@@ -2,13 +2,13 @@
 
 ## Проверка трёх прогонов SWE-bench Pro
 
-Из корня репозитория запустите `python3 verify_results.py`. Модуль [repeats.py](../evaluation/repeats.py) обрабатывает [360 итоговых запусков](../results/benchmarks/runs.csv) и сохраняет группировку повторов по задачам при расчёте интервалов. [Сводка и условия отбора](../results/benchmarks/) содержат результаты трёх прогонов.
+Из корня репозитория запустите `python3 verify_results.py`. Модуль [repeats.py](../evaluation/repeats.py) обрабатывает [360 итоговых запусков](../results/swe_bench/runs.csv) и сохраняет группировку повторов по задачам при расчёте интервалов. [Сводка и условия отбора](../results/swe_bench/) содержат результаты трёх прогонов.
 
 При наличии локальных архивов `swe-bench-test-1.tar.gz`, `swe-bench-test-2.tar.gz` и `vm-results.tar.gz` таблицу можно собрать заново.
 
 ```sh
 python3 swe/improved_v2/export_repeats.py /path/to/test-archives-20261207 > runs.local.csv
-diff results/benchmarks/runs.csv runs.local.csv
+diff results/swe_bench/runs.csv runs.local.csv
 ```
 
 ## Поиск на SWE-bench Pro
@@ -38,13 +38,13 @@ PYTHONPATH="$PWD:$PWD/../third_party/AutoSaddler/src" python -m pytest -q experi
 
 ## Дополнительные счётчики первого прогона SWE
 
-В [counts.csv](../results/improved_autosaddler_v2/counts.csv) для каждой задачи и версии есть балл, расход токенов и число вызовов модели. Столбцы `test_warnings` и `edit_errors` содержат число предупреждений о правке тестов и ошибок инструмента редактирования.
+В [counts.csv](../results/swe_bench/search/counts.csv) для каждой задачи и версии есть балл, расход токенов и число вызовов модели. Столбцы `test_warnings` и `edit_errors` содержат число предупреждений о правке тестов и ошибок инструмента редактирования.
 
 [export_counts.py](improved_v2/export_counts.py) заново строит таблицу при наличии локального архива. Он читает `step_finish` только в итоговых запусках, включает чтение и запись кэша во входные токены и сверяет суммы с `result.json`.
 
 ```sh
 python3 swe/improved_v2/export_counts.py /path/to/improved_v2_campaign > counts.local.csv
-diff results/improved_autosaddler_v2/counts.csv counts.local.csv
+diff results/swe_bench/search/counts.csv counts.local.csv
 ```
 
 ## Что требуется для повторного поиска на SWE

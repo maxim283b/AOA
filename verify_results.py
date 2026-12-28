@@ -1,6 +1,13 @@
 """Recompute published results without model or network access."""
 
-from evaluation import FULL, RESULTS, read_csv, read_json
+from evaluation import (
+    RESULTS,
+    SWE_RESULTS,
+    SWE_SEARCH,
+    TERMINAL_RESULTS,
+    read_csv,
+    read_json,
+)
 from evaluation.first_run import verify_first_run
 from evaluation.repeats import (
     SWE_EVENTS,
@@ -26,17 +33,18 @@ def benchmark_report(name, folder, plan, mechanisms):
 
 
 def full_report():
-    swe = read_json(RESULTS / "plan.json")
+    swe = read_json(SWE_SEARCH / "plan.json")
     ids = swe["candidate_ids"]
     ids["H2"] = ids["H2_alternative"]
-    terminal = FULL / "terminal"
-    tb = read_json(terminal / "plan.json")
+    tb = read_json(TERMINAL_RESULTS / "plan.json")
     if tb["candidate_ids"]["H0"] != ids["H0"]:
         raise ValueError("Benchmarks must share the same baseline")
     return {
-        "swe_bench_pro": benchmark_report("swe_bench_pro", FULL, swe, SWE_EVENTS),
+        "swe_bench_pro": benchmark_report(
+            "swe_bench_pro", SWE_RESULTS, swe, SWE_EVENTS
+        ),
         "terminal_bench_2": benchmark_report(
-            "terminal_bench_2", terminal, tb, TERMINAL_EVENTS
+            "terminal_bench_2", TERMINAL_RESULTS, tb, TERMINAL_EVENTS
         ),
     }
 
@@ -44,7 +52,7 @@ def full_report():
 def verify():
     verify_first_run()
     report = full_report()
-    if report != read_json(FULL / "summary.json"):
+    if report != read_json(RESULTS / "summary.json"):
         raise ValueError("Published three-repeat results differ")
     transfer = transfer_report()
     if transfer != read_json(TRANSFER / "summary.json"):

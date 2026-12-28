@@ -5,8 +5,10 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results/improved_autosaddler_v2"
-FULL = ROOT / "results/benchmarks"
+RESULTS = ROOT / "results"
+SWE_RESULTS = RESULTS / "swe_bench"
+SWE_SEARCH = SWE_RESULTS / "search"
+TERMINAL_RESULTS = RESULTS / "terminal_bench"
 SPEC = ROOT / "swe/improved_v2"
 
 

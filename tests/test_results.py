@@ -1,6 +1,6 @@
 import unittest
 
-from evaluation import RESULTS, SPEC, read_csv, read_json
+from evaluation import SPEC, SWE_SEARCH, read_csv, read_json
 from evaluation.first_run import check_split, summarize
 from swe.improved_v2.paired import compare
 
@@ -25,12 +25,12 @@ class PairedTest(unittest.TestCase):
 
 class PublishedResultsTest(unittest.TestCase):
     def setUp(self):
-        self.tasks = read_json(RESULTS / "plan.json")["test"]
-        self.rows = read_csv(RESULTS / "paired-40.csv")
-        self.counts = read_csv(RESULTS / "counts.csv")
+        self.tasks = read_json(SWE_SEARCH / "plan.json")["test"]
+        self.rows = read_csv(SWE_SEARCH / "paired-40.csv")
+        self.counts = read_csv(SWE_SEARCH / "counts.csv")
 
     def test_report(self):
-        saved = read_json(RESULTS / "analysis.json")
+        saved = read_json(SWE_SEARCH / "analysis.json")
         for key, value in summarize(self.rows, self.counts, self.tasks).items():
             self.assertEqual(value, saved[key], key)
 

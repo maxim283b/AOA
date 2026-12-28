@@ -1,16 +1,16 @@
 import unittest
 
-from evaluation import FULL, read_csv, read_json
+from evaluation import RESULTS, SWE_RESULTS, read_csv, read_json
 from evaluation.repeats import analyze, summarize_events
 from verify_results import full_report
 
 
 class RepeatedResultsTest(unittest.TestCase):
     def test_published_report(self):
-        self.assertEqual(full_report(), read_json(FULL / "summary.json"))
+        self.assertEqual(full_report(), read_json(RESULTS / "summary.json"))
 
     def setUp(self):
-        rows = read_csv(FULL / "runs.csv")
+        rows = read_csv(SWE_RESULTS / "runs.csv")
         self.task = next(r["task_id"] for r in rows if "ea04e00" in r["task_id"])
         self.rows = [r for r in rows if r["task_id"] == self.task]
         self.ids = {r["variant"]: r["candidate_id"] for r in self.rows}
@@ -47,8 +47,8 @@ class RepeatedResultsTest(unittest.TestCase):
 
 class EventsTest(unittest.TestCase):
     def setUp(self):
-        self.rows = read_csv(FULL / "runs.csv")
-        self.events = read_csv(FULL / "events.csv")
+        self.rows = read_csv(SWE_RESULTS / "runs.csv")
+        self.events = read_csv(SWE_RESULTS / "events.csv")
 
     def test_overlapping_events_count_once(self):
         report = summarize_events(self.rows, self.events)

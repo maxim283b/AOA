@@ -35,7 +35,7 @@ terminal_to_swe
 | H1 | Шесть итераций исходного AutoSaddler |
 | H2 | Шесть итераций AutoSaddler с изменёнными инструкциями и расширенной рефлексией |
 
-В H2 оптимизатору предложили сначала изучить код инструментов и цикл агента. Перед очередной правкой он получал до четырёх похожих записей из [журнала попыток](results/improved_autosaddler_v2/H2/improved-journal.json), включая отклонённые. При разборе результата он отмечал, какие данные подтверждают гипотезу о причине успеха или ошибки. Вклад инструкций и журнала в итоговый балл по отдельности не измеряли.
+В H2 оптимизатору предложили сначала изучить код инструментов и цикл агента. Перед очередной правкой он получал до четырёх похожих записей из [журнала попыток](results/swe_bench/search/H2/improved-journal.json), включая отклонённые. При разборе результата он отмечал, какие данные подтверждают гипотезу о причине успеха или ошибки. Вклад инструкций и журнала в итоговый балл по отдельности не измеряли.
 
 ## Результаты
 
@@ -53,12 +53,12 @@ terminal_to_swe
 
 На SWE кандидат H2 и H0 решили по 4 из 16 задач на валидации. Автоматический отбор оставил H0. SWE-H2 выбрали для отдельной оценки после просмотра трёх тестовых результатов H0.
 
-[Разбор SWE](results/benchmarks/README.md) · [Разбор Terminal](results/benchmarks/terminal/README.md) · [Перекрёстные тесты](results/transfer/README.md)
+[Разбор SWE](results/swe_bench/README.md) · [Разбор Terminal](results/terminal_bench/README.md) · [Перекрёстные тесты](results/transfer/README.md)
 
 ## Код и данные
 
 - [Инструкции оптимизатора](swe/experiments/autosaddler_reproduction/opencode_prompt_pack.py), [патч AutoSaddler](swe/improved_v2/autosaddler-v2-extension.patch) и [схемы алгоритмов](diagrams/).
-- [Расчёт метрик](evaluation/), [сводка по 720 основным оценкам](results/benchmarks/summary.json) и [сводка по 480 перекрёстным оценкам](results/transfer/summary.json).
+- [Расчёт метрик](evaluation/), [сводка по 720 основным оценкам](results/summary.json) и [сводка по 480 перекрёстным оценкам](results/transfer/summary.json).
 
 ## Лицензия
 
