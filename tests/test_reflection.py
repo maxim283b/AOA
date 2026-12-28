@@ -43,3 +43,14 @@ class ReflectionTests(unittest.TestCase):
         labels[0]["answer_sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "digest"):
             audit(answers, read_csv(DATA / "screen_inventory.csv"), labels)
+
+    def test_same_task_does_not_imply_the_same_error(self):
+        matched = report()["matched_failures"]
+        self.assertEqual(len(matched), 14)
+        self.assertEqual(
+            {k for k, v in matched.items() if all(v.values())}, {"tb3", "tb6"}
+        )
+        for replies in matched.values():
+            self.assertLessEqual(sum("R_FACT" in tags for tags in replies.values()), 1)
+        self.assertEqual(matched["tb3"]["gepa"], ["R_FACT"])
+        self.assertEqual(matched["tb6"]["gepa"], ["C_GROUNDING"])

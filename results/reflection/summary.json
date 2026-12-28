@@ -147,5 +147,99 @@
       "either": 8,
       "grounding": 5
     }
+  },
+  "matched_failures": {
+    "swe0": {
+      "ace": [],
+      "gepa": [],
+      "reflexion": []
+    },
+    "swe11": {
+      "ace": [
+        "C_GROUNDING"
+      ],
+      "gepa": [],
+      "reflexion": []
+    },
+    "swe13": {
+      "ace": [],
+      "gepa": [],
+      "reflexion": []
+    },
+    "swe23": {
+      "ace": [],
+      "gepa": [],
+      "reflexion": [
+        "C_GROUNDING"
+      ]
+    },
+    "swe4": {
+      "ace": [],
+      "gepa": [],
+      "reflexion": [
+        "C_GROUNDING"
+      ]
+    },
+    "swe8": {
+      "ace": [],
+      "gepa": [],
+      "reflexion": []
+    },
+    "tb10": {
+      "ace": [],
+      "gepa": [
+        "C_GROUNDING"
+      ],
+      "reflexion": []
+    },
+    "tb11": {
+      "ace": [],
+      "gepa": [],
+      "reflexion": []
+    },
+    "tb13": {
+      "ace": [],
+      "gepa": [],
+      "reflexion": []
+    },
+    "tb15": {
+      "ace": [],
+      "gepa": [],
+      "reflexion": []
+    },
+    "tb3": {
+      "ace": [
+        "C_GROUNDING"
+      ],
+      "gepa": [
+        "R_FACT"
+      ],
+      "reflexion": [
+        "C_GROUNDING"
+      ]
+    },
+    "tb4": {
+      "ace": [],
+      "gepa": [],
+      "reflexion": [
+        "R_FACT"
+      ]
+    },
+    "tb6": {
+      "ace": [
+        "C_GROUNDING"
+      ],
+      "gepa": [
+        "C_GROUNDING"
+      ],
+      "reflexion": [
+        "R_FACT"
+      ]
+    },
+    "tb7": {
+      "ace": [],
+      "gepa": [],
+      "reflexion": []
+    }
   }
 }

@@ -93,18 +93,43 @@ def audit(answers, inventory, labels):
     return dict(groups)
 
 
+def matched_failures(rows, labels):
+    """Compare first-series replies on tasks all three methods initially failed."""
+    failures = defaultdict(dict)
+    for row in rows:
+        if (
+            row["series"] == "1"
+            and row["attempts"].split()[0] == "0"
+            and int(row["reflections"])
+        ):
+            task, method = row["task"], row["method"]
+            failures[task][method] = task + method[0]
+
+    flags = defaultdict(set)
+    for row in labels:
+        if row["group"] in {"R_FACT", "C_GROUNDING"}:
+            flags[row["key"]].add(row["group"])
+    return {
+        task: {method: sorted(flags[key]) for method, key in replies.items()}
+        for task, replies in failures.items()
+        if replies.keys() == METHODS.keys()
+    }
+
+
 def report():
     for line in (LAUNCH / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split()
         if sha256((LAUNCH / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Archived launch file changed: {name}")
-    tasks, answers = task_summary(read_csv(DATA / "cycles.csv"))
-    groups = audit(
-        answers,
-        read_csv(DATA / "screen_inventory.csv"),
-        read_csv(DATA / "screen_labels.csv"),
-    )
-    return {"cycles": tasks, "first_series_audit": groups}
+    rows = read_csv(DATA / "cycles.csv")
+    labels = read_csv(DATA / "screen_labels.csv")
+    tasks, answers = task_summary(rows)
+    groups = audit(answers, read_csv(DATA / "screen_inventory.csv"), labels)
+    return {
+        "cycles": tasks,
+        "first_series_audit": groups,
+        "matched_failures": matched_failures(rows, labels),
+    }
 
 
 def verify_reflection():
@@ -117,3 +142,8 @@ def verify_reflection():
     print("Retrospective audit (direct contradictions, grounding concerns / replies)")
     for key, row in sorted(result["first_series_audit"].items()):
         print(f"  {key}: {row['direct']}, {row['grounding']} / {row['answers']}")
+    matched = result["matched_failures"]
+    shared = [task for task, replies in matched.items() if all(replies.values())]
+    print(
+        f"Flags in all three replies after initial failure: {len(shared)}/{len(matched)} tasks ({', '.join(shared)})"
+    )
