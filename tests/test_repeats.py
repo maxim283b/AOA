@@ -1,7 +1,8 @@
 import unittest
 
-from swe.improved_v2.repeats import analyze, summarize_events
-from verify_results import FULL, full_report, read_csv, read_json
+from evaluation import FULL, read_csv, read_json
+from evaluation.repeats import analyze, summarize_events
+from verify_results import full_report
 
 
 class RepeatedResultsTest(unittest.TestCase):

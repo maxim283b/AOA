@@ -2,7 +2,7 @@
 
 ## Проверка трёх прогонов SWE-bench Pro
 
-Из корня репозитория запустите `python3 verify_results.py`. Модуль [repeats.py](improved_v2/repeats.py) обрабатывает [360 итоговых запусков](../results/benchmarks/runs.csv) и сохраняет группировку повторов по задачам при расчёте интервалов. [Сводка и условия отбора](../results/benchmarks/) содержат результаты трёх прогонов.
+Из корня репозитория запустите `python3 verify_results.py`. Модуль [repeats.py](../evaluation/repeats.py) обрабатывает [360 итоговых запусков](../results/benchmarks/runs.csv) и сохраняет группировку повторов по задачам при расчёте интервалов. [Сводка и условия отбора](../results/benchmarks/) содержат результаты трёх прогонов.
 
 При наличии локальных архивов `swe-bench-test-1.tar.gz`, `swe-bench-test-2.tar.gz` и `vm-results.tar.gz` таблицу можно собрать заново.
 

@@ -38,7 +38,8 @@ def analyze(rows, tasks, ids):
             raise ValueError("Incomplete or negative counters")
 
     matched = [
-        (t, r) for t, r in product(tasks, REPEATS)
+        (t, r)
+        for t, r in product(tasks, REPEATS)
         if all(index[t, r, h]["input_tokens"] for h in VARIANTS)
     ]
 
@@ -52,7 +53,9 @@ def analyze(rows, tasks, ids):
         results[h] = {
             "solved": solved,
             "total_solved": sum(solved),
-            "solved_every_time": sum(all(score(t, r, h) for r in REPEATS) for t in tasks),
+            "solved_every_time": sum(
+                all(score(t, r, h) for r in REPEATS) for t in tasks
+            ),
             "usage": {
                 "runs": len(matched),
                 "solved": sum(score(t, r, h) for t, r in matched),
@@ -61,9 +64,9 @@ def analyze(rows, tasks, ids):
             },
         }
     for a, b in combinations(VARIANTS, 2):
-        results[f"{b}-{a}"] = paired([
-            [score(t, r, b) - score(t, r, a) for r in REPEATS] for t in tasks
-        ])
+        results[f"{b}-{a}"] = paired(
+            [[score(t, r, b) - score(t, r, a) for r in REPEATS] for t in tasks]
+        )
     return results
 
 
@@ -71,7 +74,10 @@ def summarize_events(rows, events):
     """Count sessions once, even when multiple messages appear in a session."""
     scores = {(r["task_id"], r["repeat"], r["variant"]): int(r["score"]) for r in rows}
     keys = {(t, r) for t, r, _ in scores}
-    if len(events) != len(keys) or {(e["task_id"], e["repeat"]) for e in events} != keys:
+    if (
+        len(events) != len(keys)
+        or {(e["task_id"], e["repeat"]) for e in events} != keys
+    ):
         raise ValueError("Expected one event record per task and repeat")
     counts = {}
     for event in events:
