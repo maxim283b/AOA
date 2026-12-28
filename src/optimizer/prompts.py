@@ -4,7 +4,7 @@ import json
 from dataclasses import replace
 from autosaddler.v2.core.domain import to_json_value
 from autosaddler.v2.plugins.meta_are.prompt_pack import MetaAREPromptPack
-from autosaddler.v2.core.adaptive_memory import AdaptiveReflectionMemory
+from optimizer.adaptive_memory import AdaptiveReflectionMemory
 
 VERSION='opencode-full-source-v6-evidence-receipts'
 
@@ -131,7 +131,7 @@ An objectively rejected patch is allowed. Never fabricate verification, training
             'skill_sha256': {name: hashlib.sha256(text.encode()).hexdigest() for name, text in skills.items()},
             'output_schema_without_receipt_sha256': hashlib.sha256(json.dumps(schema, sort_keys=True).encode()).hexdigest(),
         }, sort_keys=True)
-        from .target_policy import DESCRIPTION
+        from experiments.autosaddler_reproduction.target_policy import DESCRIPTION
         files['.autosaddler/target_runtime_defaults.json'] = json.dumps(DESCRIPTION, sort_keys=True)
         delivered = {name: hashlib.sha256(content.encode('utf-8')).hexdigest()
                      for name, content in sorted(files.items())}

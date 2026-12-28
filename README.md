@@ -58,7 +58,7 @@ terminal_to_swe
 ## Код и данные
 
 - [SWE-bench Pro](src/swe_bench/), [Terminal-Bench 2](src/terminal_bench/) и [общий адаптер OpenCode](src/experiments/autosaddler_reproduction/).
-- [Инструкции оптимизатора](src/experiments/autosaddler_reproduction/opencode_prompt_pack.py), [патч AutoSaddler](src/swe_bench/autosaddler-v2-extension.patch) и [схемы алгоритмов](diagrams/).
+- [AutoSaddler V2 и изменения в H2](src/optimizer/), [инструкции](src/optimizer/prompts.py), [журнал и отбор попыток](src/optimizer/adaptive_memory.py), [схемы](diagrams/).
 - [Расчёт метрик](src/evaluation/), [сводка по 720 основным оценкам](results/summary.json) и [сводка по 480 перекрёстным оценкам](results/transfer/summary.json).
 
 ## Лицензия

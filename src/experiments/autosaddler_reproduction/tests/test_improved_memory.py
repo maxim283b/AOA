@@ -4,9 +4,9 @@ from pathlib import PurePosixPath
 
 import pytest
 
-from autosaddler.v2.core.adaptive_memory import AdaptiveReflectionMemory
+from optimizer.adaptive_memory import AdaptiveReflectionMemory
 from autosaddler.v2.core.events import RunEvent
-from experiments.autosaddler_reproduction.opencode_prompt_pack import NativeOpenCodePromptPack
+from optimizer.prompts import NativeOpenCodePromptPack
 
 
 class Events:
@@ -74,15 +74,15 @@ def test_journal_reconcile_and_stage_retrieval_are_idempotent():
 def test_h2_prompt_contains_retrieved_evidence_and_causal_schema():
     store = Events()
     seed_iteration(store)
-    kwargs = {"store": store, "writable_paths": (PurePosixPath("opencode-src"),),
+    kwargs = {"store": store, "optimizer_model": "GLM-5.3", "writable_paths": (PurePosixPath("opencode-src"),),
               "capability_phase_iterations": 1}
     h1 = NativeOpenCodePromptPack(**kwargs)
-    h2 = NativeOpenCodePromptPack(**kwargs, adaptive_reflection_memory=True, optimizer_model="GLM-5.3")
+    h2 = NativeOpenCodePromptPack(**kwargs, adaptive_reflection_memory=True)
     context = {"iteration": 1, "train_case_ids": ["train:a"], "candidate_ids": ["parent"]}
     h1_spec = h1.session("evolve", context)
     h2_spec = h2.session("evolve", context)
     assert ".autosaddler/adaptive_memory/evolve.json" not in h1_spec.workspace_files
-    assert "optimizer is Kimi" in h1_spec.system_context
+    assert "optimizer is GLM-5.3" in h1_spec.system_context
     assert "optimizer is GLM-5.3" in h2_spec.system_context
     retrieval = json.loads(h2_spec.workspace_files[".autosaddler/adaptive_memory/evolve.json"])
     assert retrieval["records"][0]["source_operation_id"]

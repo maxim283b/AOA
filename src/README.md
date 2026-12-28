@@ -1,5 +1,6 @@
 # Код экспериментов
 
+- [AutoSaddler V2](optimizer/) — исходный алгоритм и отличия H2.
 - [SWE-bench Pro](swe_bench/) — поиск, запуск OpenCode и проверка патчей.
 - [Terminal-Bench 2](terminal_bench/) — интеграция с Harbor и проверка результатов.
 - [Общий адаптер](experiments/autosaddler_reproduction/) связывает AutoSaddler с OpenCode.
@@ -19,7 +20,7 @@ diff results/swe_bench/runs.csv runs.local.csv
 ## Поиск на SWE-bench Pro
 
 - [run.py](swe_bench/run.py) задаёт порядок поиска и проверки. [manifest.json](swe_bench/manifest.json) фиксирует задачи. [H1.yaml](swe_bench/H1.yaml) и [H2.yaml](swe_bench/H2.yaml) различаются флагом `improved_autosaddler_v2`.
-- [Патч AutoSaddler](swe_bench/autosaddler-v2-extension.patch) добавляет журнал и выборку прошлых попыток. [opencode_prompt_pack.py](experiments/autosaddler_reproduction/opencode_prompt_pack.py) передаёт записи оптимизатору и задаёт формат разбора.
+- [Патч AutoSaddler](optimizer/autosaddler-v2.patch) подключает [журнал попыток](optimizer/adaptive_memory.py). [prompts.py](optimizer/prompts.py) передаёт записи оптимизатору и задаёт формат разбора.
 - [analyze.py](swe_bench/analyze.py) проверяет исходный план. [final_alternative.py](swe_bench/final_alternative.py) отдельно оценивает кандидата, набравшего столько же баллов, сколько H0.
 - [paired.py](swe_bench/paired.py) сравнивает версии на одних и тех же задачах. Модуль используют оба анализа и [проверка опубликованных результатов](../verify_results.py).
 
@@ -30,7 +31,7 @@ diff results/swe_bench/runs.csv runs.local.csv
 ```sh
 git clone --filter=blob:none https://github.com/microsoft/AutoSaddler.git third_party/AutoSaddler
 git -C third_party/AutoSaddler checkout --detach e841543ce6cf6bdf690e65134b12a829ec9f66d1
-git -C third_party/AutoSaddler apply ../../src/swe_bench/autosaddler-v2-extension.patch
+git -C third_party/AutoSaddler apply ../../src/optimizer/autosaddler-v2.patch
 
 python3.12 -m venv .venv
 . .venv/bin/activate

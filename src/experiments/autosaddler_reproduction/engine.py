@@ -198,7 +198,7 @@ def build_scenario(*, settings, base_dir, run_dir, store, ledger):
     prompt_class = OpenCodePromptPack
     prompt_kwargs = {}
     if settings.get("opencode_prompt_version") == 1:
-        from .opencode_prompt_pack import NativeOpenCodePromptPack
+        from optimizer.prompts import NativeOpenCodePromptPack
 
         prompt_class = NativeOpenCodePromptPack
         if settings.get("optimizer_model_name"):

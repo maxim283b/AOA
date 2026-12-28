@@ -43,7 +43,8 @@ def sources():
     base = MAIN / "third_party/AutoSaddler/src"
     paths = list((ROOT / "experiments/autosaddler_reproduction").glob("*.py"))
     paths += list(base.rglob("*.py"))
-    paths += list(SPEC.glob("*.py")) + list((ROOT / "terminal_bench").glob("*.py"))
+    for folder in (SPEC, ROOT / "terminal_bench", ROOT / "optimizer"):
+        paths.extend(folder.glob("*.py"))
     paths += [ROOT / "fullsource/image-digests.json",
               ROOT / "fullsource/selected-manifest.json", ROOT / "fullsource/prepared-images.json",
               MAIN / "third_party/experiment_data/swe_bench_pro_v1.jsonl"]
