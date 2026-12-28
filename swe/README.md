@@ -53,6 +53,13 @@ diff results/improved_autosaddler_v2/counts.csv counts.local.csv
 
 Исходный запуск привязан к [контрольным суммам файлов](improved_v2/freeze.json) и Git-ревизии H0. Состояние адаптера на момент эксперимента доступно в [коммите 7c02a38](https://github.com/maxim283b/AutoHarness_NIR/tree/7c02a38efecac29246a9c2809868945f4ea1e8f2/swe). В текущей версии исправлен выбор инструкций для тестового режима. Контрольные суммы исходного опыта сохранены.
 
+Зависимости образа оптимизатора для Linux AMD64 закреплены в [requirements.txt](operator_assets/jsonschema-linux-x64-py311/requirements.txt). Для сборки нужен локальный базовый образ `autoharness-pinned-base:20261112`. Пересборка меняет ID образа. Для новой серии зафиксируйте его в [optimizer_child_overlay.py](improved_v2/optimizer_child_overlay.py) до создания плана.
+
+```sh
+docker build --platform linux/amd64 -t nir-optimizer swe/operator_assets/jsonschema-linux-x64-py311
+docker image inspect --format '{{.Id}}' nir-optimizer
+```
+
 Для нового поиска используйте отдельную копию проекта. Подготовьте исходники H0 в `tbv7/experiments/autosaddler_reproduction/harness_seed`, SDK в `swe/third_party/opencode-plugin-sdk-1.19.5-linux` и корпус в `third_party/experiment_data/swe_bench_pro_v1.jsonl`. Заполните локальный `swe/fullsource/host-lock.json` и задайте `storage.run_root` в обоих YAML. Для выбора рабочего пространства через монитор служит переменная `AUTOSADDLER_OPENCODE_ORGS`.
 
 В новой копии сохраните исходный `freeze.json` отдельно перед созданием собственного плана. После подготовки окружения из каталога `swe` выполните команды ниже. Последняя запускает платные обращения к моделям.
