@@ -1,0 +1,151 @@
+{
+  "cycles": {
+    "1/swe/ace": {
+      "executions": 35,
+      "final": 14,
+      "first": 11,
+      "gained": 3,
+      "lost": 0,
+      "reflections": 23,
+      "tasks": 23
+    },
+    "1/swe/gepa": {
+      "executions": 37,
+      "final": 16,
+      "first": 11,
+      "gained": 5,
+      "lost": 0,
+      "reflections": 13,
+      "tasks": 24
+    },
+    "1/swe/reflexion": {
+      "executions": 33,
+      "final": 16,
+      "first": 15,
+      "gained": 1,
+      "lost": 0,
+      "reflections": 9,
+      "tasks": 24
+    },
+    "1/tb/ace": {
+      "executions": 24,
+      "final": 10,
+      "first": 8,
+      "gained": 2,
+      "lost": 0,
+      "reflections": 16,
+      "tasks": 16
+    },
+    "1/tb/gepa": {
+      "executions": 33,
+      "final": 14,
+      "first": 11,
+      "gained": 3,
+      "lost": 0,
+      "reflections": 11,
+      "tasks": 22
+    },
+    "1/tb/reflexion": {
+      "executions": 33,
+      "final": 16,
+      "first": 11,
+      "gained": 5,
+      "lost": 0,
+      "reflections": 11,
+      "tasks": 22
+    },
+    "2/swe/ace": {
+      "executions": 77,
+      "final": 14,
+      "first": 13,
+      "gained": 3,
+      "lost": 2,
+      "reflections": 42,
+      "solved_before_curator": 3,
+      "tasks": 24
+    },
+    "2/swe/gepa": {
+      "executions": 34,
+      "final": 16,
+      "first": 14,
+      "gained": 2,
+      "lost": 0,
+      "reflections": 10,
+      "tasks": 24
+    },
+    "2/swe/reflexion": {
+      "executions": 36,
+      "final": 15,
+      "first": 12,
+      "gained": 3,
+      "lost": 0,
+      "reflections": 21,
+      "tasks": 24
+    },
+    "2/tb/ace": {
+      "executions": 65,
+      "final": 15,
+      "first": 13,
+      "gained": 3,
+      "lost": 1,
+      "reflections": 34,
+      "solved_before_curator": 2,
+      "tasks": 22
+    },
+    "2/tb/gepa": {
+      "executions": 32,
+      "final": 15,
+      "first": 12,
+      "gained": 3,
+      "lost": 0,
+      "reflections": 10,
+      "tasks": 22
+    },
+    "2/tb/reflexion": {
+      "executions": 35,
+      "final": 15,
+      "first": 9,
+      "gained": 6,
+      "lost": 0,
+      "reflections": 20,
+      "tasks": 22
+    }
+  },
+  "first_series_audit": {
+    "ACE": {
+      "ambiguous": 0,
+      "answers": 39,
+      "direct": 2,
+      "either": 7,
+      "grounding": 5
+    },
+    "AutoSaddler_H1": {
+      "ambiguous": 0,
+      "answers": 12,
+      "direct": 4,
+      "either": 4,
+      "grounding": 1
+    },
+    "AutoSaddler_H2": {
+      "ambiguous": 1,
+      "answers": 12,
+      "direct": 2,
+      "either": 3,
+      "grounding": 1
+    },
+    "GEPA": {
+      "ambiguous": 1,
+      "answers": 24,
+      "direct": 1,
+      "either": 5,
+      "grounding": 4
+    },
+    "Reflexion": {
+      "ambiguous": 0,
+      "answers": 20,
+      "direct": 3,
+      "either": 8,
+      "grounding": 5
+    }
+  }
+}

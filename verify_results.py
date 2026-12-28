@@ -9,6 +9,7 @@ from src.evaluation import (
     read_json,
 )
 from src.evaluation.first_run import verify_first_run
+from src.evaluation.reflection import verify_reflection
 from src.evaluation.repeats import (
     SWE_EVENTS,
     TERMINAL_EVENTS,
@@ -64,6 +65,8 @@ def verify():
         for label, values in stats.items():
             if "solved" in values:
                 print(f"  {label}: {values['solved']} = {values['total_solved']}/120")
+
+    verify_reflection()
 
 
 if __name__ == "__main__":
