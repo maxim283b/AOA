@@ -1,15 +1,17 @@
-# Парные сравнения на SWE-bench Pro V1
+# Paired comparisons on SWE-bench Pro V1
 
-Здесь разобран первый прогон SWE-bench Pro. [Все три прогона SWE-bench Pro](../).
+[![Русский](../../../docs/ru.svg)](short-paper-materials.ru.md)
 
-Сравнение охватывает 40 задач. Выигрыш означает, что задачу решила только первая версия в паре. H2 обозначает [альтернативного кандидата](plan.json), которого выбрали после просмотра трёх результатов исходной версии.
+This analysis covers the first SWE-bench Pro repeat. See [all three SWE-bench Pro repeats](../).
 
-| Пара | Выигрыши | Проигрыши | Разница, п. п. | 95% ДИ, п. п. | p |
+The comparison covers 40 tasks. A win means only the first version in the pair solved the task. H2 refers to the [alternative candidate](plan.json) selected after reviewing three baseline results.
+
+| Pair | Wins | Losses | Difference (pp) | 95% CI (pp) | p |
 |---|---:|---:|---:|---:|---:|
-| H1 и H0 | 3 | 4 | −2,5 | от −15 до +10 | 1,0000 |
-| H2 и H0 | 6 | 3 | +7,5 | от −7,5 до +22,5 | 0,5078 |
-| H2 и H1 | 6 | 2 | +10 | от −2,5 до +25 | 0,2891 |
+| H1 vs H0 | 3 | 4 | −2.5 | −15 to +10 | 1.0000 |
+| H2 vs H0 | 6 | 3 | +7.5 | −7.5 to +22.5 | 0.5078 |
+| H2 vs H1 | 6 | 2 | +10 | −2.5 to +25 | 0.2891 |
 
-Для проверки различий использован точный двусторонний критерий Мак-Немара. Доверительные интервалы рассчитаны парным бутстрэпом по задачам (20 000 повторов, начальное значение генератора 20261112). Они не учитывают разброс между независимыми запусками оптимизатора.
+We used the exact two-sided McNemar test and calculated confidence intervals by paired bootstrap over tasks (20,000 resamples, seed 20261112). The intervals exclude variation across independent optimizer runs.
 
-[Исходные оценки](paired-40.csv) · [Расчёт](../../../src/swe_bench/paired.py) · [Разбор патчей](improvement-audit.md)
+[Raw scores](paired-40.csv) · [Calculation](../../../src/swe_bench/paired.py) · [Patch analysis](improvement-audit.md)

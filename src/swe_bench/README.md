@@ -1,11 +1,13 @@
 # SWE-bench Pro
 
-[run.py](run.py) запускает поиск по конфигурациям [H1](H1.yaml) и [H2](H2.yaml). [opencode.py](opencode.py) запускает агента, [adapter.py](adapter.py) проверяет решение. Условия нового запуска описаны в [инструкции](../README.md#что-требуется-для-повторного-поиска-на-swe).
+[![Русский](../../docs/ru.svg)](README.ru.md)
 
-В [выборке](manifest.json) 24 задачи для поиска, 16 для валидации и 40 для теста. На валидацию допускали только кандидатов, которые решили больше задач, чем родитель. При равенстве на валидации сохраняли более раннюю версию.
+[run.py](run.py) starts a search with the [H1](H1.yaml) or [H2](H2.yaml) configuration. [opencode.py](opencode.py) runs the agent and [adapter.py](adapter.py) checks its solution. See the [setup instructions](../README.md#rerunning-the-swe-search) for a new run.
 
-В [оценках](../../results/swe_bench/search_scores.csv) шаг 0 обозначает H0, шаги 1–6 соответствуют итерациям 0–5 в исходных журналах. На каждом шаге сравнивали родителя (`train_before`) и кандидата (`train_after`). На валидации оценивали H0 (`seed_val`) и прошедших отбор кандидатов (`candidate_val`).
+The [split](manifest.json) contains 24 search tasks, 16 validation tasks and 40 test tasks. Only candidates that solved more tasks than their parent advanced to validation. Validation ties favored the earlier version.
 
-В [таблице отбора](../../results/swe_bench/iterations.csv) столбец `to_val` отмечает допуск к валидации, `tested` — фактический выбор для теста. H1 прошёл отбор на шаге 4. Для H2 алгоритм сохранил H0. Кандидата с шага 2 оценили [отдельно](final_alternative.py).
+In the [score table](../../results/swe_bench/search_scores.csv), step 0 is H0 and steps 1–6 correspond to iterations 0–5 in the original logs. Each step compares the parent (`train_before`) with the candidate (`train_after`). Validation covers H0 (`seed_val`) and eligible candidates (`candidate_val`).
 
-Из корня репозитория выполните `python3 verify_results.py`, чтобы проверить [результаты](../../results/swe_bench/) по сохранённым оценкам.
+In the [selection table](../../results/swe_bench/iterations.csv), `to_val` marks eligibility for validation and `tested` identifies the harness actually tested. H1 came from step 4. For H2 the algorithm retained H0. We evaluated the step 2 candidate [separately](final_alternative.py).
+
+Run `python3 verify_results.py` from the repository root to check the [results](../../results/swe_bench/) against the saved scores.

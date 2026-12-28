@@ -1,22 +1,24 @@
 # Terminal-Bench 2
 
-На Terminal-Bench для H1 и H2 провели по отдельному поиску из шести итераций. При равенстве с родителем на обучении изменённая версия могла пройти на проверку. H1 набрал 12/16, H2 сравнялся с H0 на 11/16. В поиске H2 правило выбора при равенстве отдало предпочтение изменённой версии.
+[![Русский](../../docs/ru.svg)](README.ru.md)
 
-[План](plan.json) фиксирует версии и фактические 40 тестовых задач. Во всех трёх повторах вместо запланированной caffe-cifar-10 запускалась db-wal-recovery. [Оценки](runs.csv) содержат 360 запусков. Пустые счётчики означают неполные данные. Токены сравниваются на 109 из 120 пар «задача и повтор», где данные полны для всех трёх версий.
+On Terminal-Bench, we ran one six-iteration search each for H1 and H2. Candidates that tied their parent on training could advance to validation. H1 scored 12/16 and H2 tied H0 at 11/16. The H2 tie-breaking rule favored the modified version.
 
-| Версия | Успехи по повторам из 40 | Всего | Разница с H0, п. п. | 95% ДИ, п. п. |
+The [plan](plan.json) records the versions and the 40 tasks actually tested. All three repeats used db-wal-recovery in place of the planned caffe-cifar-10. The [scores](runs.csv) cover 360 runs. Blank counters indicate incomplete data. We compared tokens for the 109 of 120 task and repeat pairs with complete data for all three versions.
+
+| Version | Solved per repeat out of 40 | Total | Difference from H0 (pp) | 95% CI (pp) |
 |---|---|---|---|---|
 | H0 | 14, 23, 19 | 56/120 | — | — |
-| H1 | 19, 20, 18 | 57/120 | +0,83 | −5,83 … +8,33 |
-| H2 | 14, 16, 17 | 47/120 | −7,50 | −15,00 … 0,00 |
+| H1 | 19, 20, 18 | 57/120 | +0.83 | −5.83 … +8.33 |
+| H2 | 14, 16, 17 | 47/120 | −7.50 | −15.00 … 0.00 |
 
-## Что происходило после подсказок
+## What happened after a prompt?
 
-[Счётчики событий](events.csv) показывают, сколько раз харнес отправил подсказку в каждом запуске. Отправка сообщения не доказывает, что агент выполнил инструкцию.
+The [event counts](events.csv) show how often the harness sent a prompt in each run. Sending a message does not establish that the agent followed it.
 
-| Подсказка | Запусков | Решено | Решено только с правкой | Решено только H0 |
+| Prompt | Runs triggered | Solved | Only modified version solved | Only H0 solved |
 |---|---:|---:|---:|---:|
-| H1, перечитать условие после сжатия | 72/120 | 23/72 | 7 | 3 |
-| H2, проверить результат перед остановкой | 86/120 | 47/86 | 6 | 8 |
+| H1, reread the task after compaction | 72/120 | 23/72 | 7 | 3 |
+| H2, verify the result before stopping | 86/120 | 47/86 | 6 | 8 |
 
-Сравнения в последних двух столбцах ограничены запусками со срабатыванием и соответствующими парами H0. Для H2 агент должен был дойти до завершения, чтобы получить подсказку. Это условие исключает многие запуски с тайм-аутом и мешает оценить причинный эффект по доле решений после подсказки.
+The last two columns compare runs that triggered a prompt with the corresponding H0 runs. In H2 the agent had to reach the point of stopping to receive the prompt. This excludes many timeouts and limits causal interpretation of the success rate after a prompt.

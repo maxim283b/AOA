@@ -1,12 +1,14 @@
-# Адаптер OpenCode
+# OpenCode adapter
 
-[Методика и запуск тестов](../../README.md)
+[![Русский](../../../docs/ru.svg)](README.ru.md)
 
-| Модуль | Назначение |
+[Protocol and test instructions](../../README.md)
+
+| Module | Purpose |
 |---|---|
-| [engine.py](engine.py) | Создаёт начальную версию агента, выбирает задачи и подключает оптимизатор. |
-| [prompts.py](../../optimizer/prompts.py) | Формирует инструкции и передаёт записи прошлых попыток. |
-| [source_build.py](source_build.py) | Проверяет состав исходников и собирает OpenCode в контейнере. |
-| [opencode.py](../../swe_bench/opencode.py) | Запускает агента на задаче и передаёт патч на проверку. |
-| [adapter.py](../../swe_bench/adapter.py) | Разбирает результаты тестов SWE-bench Pro. |
-| [accounting.py](accounting.py) | Учитывает вызовы моделей и расход токенов. |
+| [engine.py](engine.py) | Creates the initial agent, selects tasks and connects the optimizer. |
+| [prompts.py](../../optimizer/prompts.py) | Builds instructions and includes records of earlier attempts. |
+| [source_build.py](source_build.py) | Checks the source files and builds OpenCode in a container. |
+| [opencode.py](../../swe_bench/opencode.py) | Runs the agent on a task and submits the patch for evaluation. |
+| [adapter.py](../../swe_bench/adapter.py) | Parses SWE-bench Pro test results. |
+| [accounting.py](accounting.py) | Tracks model calls and token usage. |

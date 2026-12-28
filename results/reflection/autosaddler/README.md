@@ -1,39 +1,41 @@
-# Всегда ли AutoSaddler объяснял проверенную правку?
+# Did AutoSaddler explain the patch it tested?
 
-В 4 из 12 итераций SWE-bench Pro агент получил балл за одну версию кода, а на этапе рефлексии — описание другой. Идентификатор кандидата совпадал во всех 12 случаях. Чтобы заметить расхождение, пришлось проверить содержимое изменённых файлов.
+[![Русский](../../../docs/ru.svg)](README.ru.md)
 
-| Итерация в журнале | Шаг поиска | Событие с проверенным кодом | Событие с описанием для рефлексии |
+In 4 of 12 SWE-bench Pro iterations, the agent received a score for one code version and a description of another during reflection. Candidate IDs matched in all 12 cases. We found the discrepancy by checking the contents of the modified files.
+
+| Log iteration | Search step | Event with tested code | Event with description sent for reflection |
 |---|---:|---:|---:|
 | S10 · H1 | 1 | 181 | 294 |
 | S13 · H1 | 4 | 714 | 803 |
 | S14 · H1 | 5 | 996 | 1483 |
 | S23 · H2 | 4 | 1303 | 1376 |
 
-Числа в двух правых столбцах обозначают события внутри одного поиска. Расхождение на входе создаёт риск ошибочного объяснения. В [разметке ответов](../screen_labels.csv) два явных примера подмены версии — S13 и S23.
+The last two columns give event numbers within a search. A mismatch can lead to an incorrect explanation. The [annotations](../screen_labels.csv) document two clear cases, S13 and S23.
 
-**H1, S13.** [Оценённый патч](../../swe_bench/search/H1/candidate-patches/0e3d5ac260d0.patch) возвращает условие задачи после сжатия контекста. На qutebrowser результат вырос с 20/21 до 21/21. [После возобновления запуска](S13_timeline.csv) появилась другая генерация с защитой тестов. Рефлексия объяснила выигрыш защитой тестов. В оценённом патче такой правки нет.
+**H1, S13.** The [tested patch](../../swe_bench/search/H1/candidate-patches/0e3d5ac260d0.patch) restores the task description after context compaction. The qutebrowser score rose from 20/21 to 21/21. [After the run resumed](S13_timeline.csv), the optimizer generated a different patch that protected tests. The reflection credited that protection for the gain, even though the tested patch lacked it.
 
-**H2, S23.** [В проверенной версии](../../swe_bench/search/H2/candidate-patches/564b4e5dbfdc.patch) есть общее напоминание об упавших тестах. Рефлексия описала передачу точного списка их имён. Обе генерации меняли `prompt.ts`, но содержимое файла различалось. Одного совпадения пути для проверки недостаточно.
+**H2, S23.** The [tested version](../../swe_bench/search/H2/candidate-patches/564b4e5dbfdc.patch) includes a general reminder about failing tests. The reflection said the agent received their exact names. Both versions changed `prompt.ts`, but the contents differed. Matching paths alone would miss the discrepancy.
 
-Журнал и явное указание неопределённости в H2 не исключили ошибку привязки. По этим наблюдениям нельзя установить, снизили ли они вероятность ошибки. При возобновлении поиска стоит сверять хеши файлов и передавать в рефлексию описание и балл одной версии кода. Эту проверку мы выполнили по журналам после эксперимента.
+The journal and explicit uncertainty in H2 did not eliminate version mismatches. These observations cannot tell us whether the changes made such errors less likely. When resuming a search, check file hashes and pass the description and score of the same version to the reflection model. We performed this check retrospectively using the logs.
 
-## Пересчёт
+## Verification
 
-Запустите `python3 verify_results.py` из корня. [Скрипт](../../../src/evaluation/provenance.py) сверяет SHA-256 опубликованного патча с [записью оценки и запроса](requests.csv). Затем ищет единственную генерацию с тем же набором файлов и совпадающими префиксами Git-хешей из строк `index` патча в [списке версий файлов](postimages.csv). Наконец сопоставляет SHA-256 описания во входе рефлексии с [хешами описаний генераций](diagnoses.csv).
+Run `python3 verify_results.py` from the repository root. The [script](../../../src/evaluation/provenance.py) checks the published patch’s SHA-256 against the [score and request record](requests.csv). It then looks through the [file versions](postimages.csv) for a unique generation matching both the file set and the Git hash prefixes in the patch’s `index` lines. Finally, it compares the SHA-256 of the description sent for reflection with the [hashes of the generated descriptions](diagnoses.csv).
 
-Это проверка связей по сохранённым данным. Для повторного извлечения хешей из исходных сессий нужны полные журналы. Для Terminal-Bench такой пересчёт здесь не проводился.
+This checks the links between saved records. Extracting the hashes again requires the full session logs. We did not repeat this check for Terminal-Bench.
 
-## Ручная проверка
+## Manual review
 
-Автор разметил 85 выводов из 24 ответов AutoSaddler, не видя первичных автоматических меток. В [парах оценок](review_pairs.csv) каждая строка относится к одному выводу. Из бинарного сравнения исключены «неясно» (`unknown`) и «возможен риск» (`RISK`). Из 62 сопоставимых оценок совпали 52, в том числе 11 замечаний и 41 ответ без замечаний. Каппа Коэна составила 0,588. Это согласие автора с автоматической проверкой. В общем анализе 107 ответов единица наблюдения другая.
+The author annotated 85 lessons from 24 AutoSaddler responses without seeing the initial automated labels. Each row in the [paired ratings](review_pairs.csv) represents one lesson. We excluded unclear (`unknown`) and possible risk (`RISK`) ratings from the binary comparison. Of 62 comparable ratings, 52 agreed, including 11 flagged and 41 unflagged lessons. Cohen’s kappa was 0.588. This measures agreement between the author and the automated check. The broader analysis of 107 responses uses a different unit of observation.
 
-## Сохранилась ли оговорка при выборе версии
+## Did later selections preserve the caveat?
 
-В каждом поиске H2 сопоставили [разбор правки](h2_origins.csv) со всеми более поздними [обоснованиями выбора](h2_choices.csv). Получили 30 пар. Четыре относятся к опровергнутой гипотезе. Осталось 26 пар для девяти неопределённых выводов и десяти решений. Пары зависимы.
+Within each H2 search, we paired each [review of a change](h2_origins.csv) with every subsequent [selection rationale](h2_choices.csv). Of 30 pairs, four involved a refuted hypothesis. The remaining 26 pairs covered nine uncertain conclusions and ten decisions. The pairs are dependent.
 
-[Разметка пар](h2_labels.csv) содержит цитату и основание для каждого решения. E означает прямое утверждение о срабатывании или причине успеха, B — спорную формулировку, Q — явную оговорку, N — отрицание срабатывания, O — другое упоминание, R — опровергнутую гипотезу. Это отдельный ретроспективный анализ.
+The [pair annotations](h2_labels.csv) give a quotation and rationale for each label. E marks an explicit claim that a change took effect or caused a success, B a borderline claim, Q an explicit caveat, N a denial that the change took effect, O another mention and R a refuted hypothesis. This was a separate retrospective analysis.
 
-- **S21 и S22.** До [записи решения](h2_files.csv) инструмент [вернул](h2_returns.csv) два пересекающихся фрагмента. Вместе они покрывают все 655 символов с оговоркой. Затем оптимизатор назвал доставку напоминания подтверждённой. В [восьми выгруженных трассах](h2_markers.csv) нет маркеров напоминания (`first`, `second`), дважды встречается другое предупреждение. Экспорт мог пропустить служебные сообщения.
-- **T20 и T24.** Оптимизатор объяснил выигрыш на bn-fit-modify чтением файла .dat. В [событиях инструмента](reads.csv) на этой задаче есть три чтения CSV. Файл .dat прочитали на raman-fitting, которую агент не решил.
+- **S21 and S22.** Before the optimizer [recorded its decision](h2_files.csv), the tool [returned](h2_returns.csv) two overlapping excerpts. Together they covered all 655 characters, including the caveat. The optimizer then described reminder delivery as confirmed. The [eight exported traces](h2_markers.csv) contain neither reminder marker (`first`, `second`). A different warning appears twice. The export may have omitted system messages.
+- **T20 and T24.** The optimizer attributed the gain on bn-fit-modify to reading a .dat file. The [tool events](reads.csv) show three CSV reads on that task. The agent read the .dat file on raman-fitting, which it failed to solve.
 
-Если учитывать лишь объяснение конкретного выигрыша, остаётся одна пара. С прямым утверждением о доставке их две. Со спорными случаями — пять. Скрипт `python3 verify_results.py` проверяет соответствие цитат, версий, порядка событий и [подсчётов](review.json). Интерпретацию высказываний можно проверить по текстам.
+Only one pair explicitly explains a specific gain. Including a direct claim about delivery brings the count to two, and including borderline cases raises it to five. Run `python3 verify_results.py` to check quotations, versions, event order and [counts](review.json). The excerpts let readers assess the interpretations.

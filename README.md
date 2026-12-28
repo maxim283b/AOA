@@ -1,47 +1,49 @@
 # AOA — Agents Optimizing Agents
 
-Какие ошибки повторяются, когда бюджетная модель объясняет действия программного агента? Мы сравнили ACE, GEPA, Reflexion и AutoSaddler, а на примере AutoSaddler проверили, помогает ли расширенная рефлексия решать новые задачи.
+[![Русский](docs/ru.svg)](README.ru.md)
 
-Qwen3.7 Plus решала задачи через [OpenCode](https://github.com/anomalyco/opencode). GLM-5.3 анализировала попытки и предлагала изменения.
+What mistakes recur when a low-cost model explains a coding agent’s actions? We compared ACE, GEPA, Reflexion and AutoSaddler, then tested whether extending reflection in AutoSaddler helped the agent solve unseen tasks.
 
-## Общие ошибки рефлексии
+Qwen3.7 Plus worked on the tasks through [OpenCode](https://github.com/anomalyco/opencode). GLM-5.3 reviewed the attempts and proposed changes.
 
-Во всех четырёх методах нашли два типа проблем. В 12 ответах модель противоречила фактам, в 16 — называла причину без достаточных оснований. Один ответ попал в обе группы. Всего замечания были к **27 из 107 ответов**.
+## Common reflection errors
 
-В AutoSaddler один ответ охватывал восемь задач, в остальных методах — одну. Разный объём ответов и общая модель рефлексии ограничивают сравнение методов.
+We found two types of errors across all four methods. In 12 responses, the model contradicted the evidence. In 16, it made a causal claim without enough support. One response had both errors, bringing the total to **27 of 107 responses**.
 
-[Разметка и примеры ошибок](results/reflection/) · [Скрипты ACE, GEPA и Reflexion](src/reflection/)
+Each AutoSaddler response covered eight tasks. The other methods reviewed one task at a time. This difference and the shared reflection model limit comparisons across methods.
 
-## Что изменили в AutoSaddler
+[Annotations and examples](results/reflection/) · [ACE, GEPA and Reflexion scripts](src/reflection/)
 
-За основу взяли OpenCode 1.19.5 (**H0**). Его харнес — инструкции, инструменты и код управления агентом — оптимизировали двумя способами.
+## What we changed in AutoSaddler
 
-- **H1** получили с помощью базового AutoSaddler V2 с адаптером OpenCode.
-- **H2** получили с помощью [нашей модификации AutoSaddler](src/optimizer/). Мы добавили журнал принятых и отклонённых правок и попросили модель обосновывать выводы и начинать поиск с кода инструментов.
+We started with OpenCode 1.19.5 (**H0**). We optimized its harness (instructions, tools and agent control logic) in two ways.
 
-При поиске H2 на SWE оптимизатор [вернулся к отклонённой идее](results/swe_bench/). В новой версии напоминание продолжить работу сохранялось при загрузке истории. Однако в [4 из 12 итераций](results/reflection/autosaddler/) проверенный код и описание на входе рефлексии относились к разным версиям. В H1 и H2 нашли по одному случаю, когда модель объяснила результат отсутствующей правкой.
+- **H1** used the standard AutoSaddler V2 search with an OpenCode adapter.
+- **H2** used [our version of AutoSaddler](src/optimizer/). We added a journal of accepted and rejected changes and asked the model to justify its conclusions and inspect tool code first.
 
-## Результаты на новых задачах
+During the H2 search on SWE, the optimizer [revisited a rejected idea](results/swe_bench/). The revised reminder to keep working survived a reload of the conversation history. In [4 of 12 iterations](results/reflection/autosaddler/), the description sent for reflection referred to a different version of the code than the one tested. Once in H1 and once in H2, the model attributed the outcome to a change missing from the tested code.
 
-Префикс указывает, где оптимизировали харнес. В каждом столбце показаны успешные запуски на 40 задачах за три повтора.
+## Results on unseen tasks
 
-| Харнес | SWE-bench Pro | Terminal-Bench 2 |
+The prefix identifies the benchmark used for optimization. Each column shows successful runs across 40 tasks with three runs per task.
+
+| Harness | SWE-bench Pro | Terminal-Bench 2 |
 |---|---:|---:|
-| H0 | 52/120 (43,3%) | 56/120 (46,7%) |
-| SWE-H1 | 57/120 (47,5%) | 47/120 (39,2%) |
-| SWE-H2 | 55/120 (45,8%) | 53/120 (44,2%) |
-| TB-H1 | 64/120 (53,3%) | 57/120 (47,5%) |
-| TB-H2 | 58/120 (48,3%) | 47/120 (39,2%) |
+| H0 | 52/120 (43.3%) | 56/120 (46.7%) |
+| SWE-H1 | 57/120 (47.5%) | 47/120 (39.2%) |
+| SWE-H2 | 55/120 (45.8%) | 53/120 (44.2%) |
+| TB-H1 | 64/120 (53.3%) | 57/120 (47.5%) |
+| TB-H2 | 58/120 (48.3%) | 47/120 (39.2%) |
 
-**H2 не дал устойчивого выигрыша.** В пределах каждого бенчмарка H1 опередил H2. При переносе с SWE на Terminal выиграл H2, в обратном направлении — H1.
+**H2 showed no consistent advantage.** H1 beat H2 on both benchmarks when tested where it was optimized. H2 did better when transferring from SWE to Terminal, and H1 did better in the reverse direction.
 
-На каждом бенчмарке провели по одному поиску H1 и H2. Трижды тестировали фиксированные харнесы. На SWE автоматический отбор сохранил H0 при равенстве на валидации. SWE-H2 оценили отдельно после просмотра трёх тестовых результатов H0.
+We ran one H1 search and one H2 search on each benchmark, then tested each fixed harness three times. On SWE, automatic selection kept H0 after a validation tie. We evaluated SWE-H2 separately after reviewing all three H0 test results.
 
-[Разбор SWE](results/swe_bench/) · [Разбор Terminal](results/terminal_bench/) · [Перекрёстные тесты](results/transfer/)
+[SWE analysis](results/swe_bench/) · [Terminal analysis](results/terminal_bench/) · [Transfer tests](results/transfer/)
 
-## Как проверить результаты
+## Verify the results
 
-Для пересчёта по сохранённым данным достаточно Git и Python 3.12. Ключи API не нужны. Скрипт сверяет оценки, [парные сравнения](results/transfer/), [разметку и решения H2](results/reflection/autosaddler/) и [стоимость поиска](results/costs/).
+You only need Git and Python 3.12 to check the saved data. No API keys are required. The script verifies scores, [paired comparisons](results/transfer/), [annotations and H2 decisions](results/reflection/autosaddler/) and [search costs](results/costs/).
 
 ```sh
 git clone https://github.com/maxim283b/AOA.git
@@ -50,4 +52,4 @@ python3 verify_results.py
 python3 -m unittest discover -s tests
 ```
 
-[Код и инструкции по запуску](src/) · [Расчёт метрик](src/evaluation/) · [Данные экспериментов](results/)
+[Code and setup](src/) · [Metrics](src/evaluation/) · [Experiment data](results/)

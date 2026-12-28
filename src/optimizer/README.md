@@ -1,30 +1,32 @@
-# AutoSaddler V2 в AOA
+# AutoSaddler V2 in AOA
 
-H1 и H2 обозначают два режима одного оптимизатора. Оба используют [AutoSaddler V2](https://github.com/microsoft/AutoSaddler/tree/e841543ce6cf6bdf690e65134b12a829ec9f66d1/src/autosaddler/v2) из ревизии `e841543`. [V1](https://github.com/microsoft/AutoSaddler/tree/e841543ce6cf6bdf690e65134b12a829ec9f66d1/src/autosaddler/v1) в эксперименте не запускали.
+[![Русский](../../docs/ru.svg)](README.ru.md)
 
-## Исходная реализация
+H1 and H2 are two configurations of the same optimizer. Both use [AutoSaddler V2](https://github.com/microsoft/AutoSaddler/tree/e841543ce6cf6bdf690e65134b12a829ec9f66d1/src/autosaddler/v2) at revision `e841543`. We did not run [V1](https://github.com/microsoft/AutoSaddler/tree/e841543ce6cf6bdf690e65134b12a829ec9f66d1/src/autosaddler/v1).
 
-В [цикле поиска Microsoft](https://github.com/microsoft/AutoSaddler/blob/e841543ce6cf6bdf690e65134b12a829ec9f66d1/src/autosaddler/v2/core/engine.py) оптимизатор выбирает родителя, предлагает правку, сравнивает версии и сохраняет выводы. [Адаптер OpenCode](../experiments/autosaddler_reproduction/engine.py) подключает этот цикл к агенту. Для обоих режимов нужен [общий патч](autosaddler-v2.patch). Он позволяет работать с исходниками OpenCode и вызывает журнал только при включённой памяти.
+## Original implementation
 
-## Изменения в H2
+In [Microsoft’s search loop](https://github.com/microsoft/AutoSaddler/blob/e841543ce6cf6bdf690e65134b12a829ec9f66d1/src/autosaddler/v2/core/engine.py), the optimizer selects a parent, proposes a change, compares versions and records what it learned. The [OpenCode adapter](../experiments/autosaddler_reproduction/engine.py) connects this loop to the agent. Both configurations require a [shared patch](autosaddler-v2.patch) that lets the optimizer work with OpenCode source files and access the journal when memory is enabled.
 
-| Этап | H1 | H2 |
+## Changes in H2
+
+| Stage | H1 | H2 |
 |---|---|---|
-| Диагностика | Оптимизатор сам выбирает, где искать исправление | Инструкции предлагают сначала изучить код инструмента и цикл агента |
-| История | Граф версий и выводы прошлых итераций | Дополнительно до четырёх похожих попыток, в том числе отклонённых |
-| Разбор результата | Выводы по итогам сравнения | Дополнительно статус гипотезы, свидетельства и следующий шаг |
+| Diagnosis | The optimizer decides where to look for a fix | Instructions suggest inspecting the tool code and agent loop first |
+| History | Version graph and lessons from earlier iterations | Also includes up to four similar attempts, including rejected ones |
+| Review | Lessons from the comparison | Also records hypothesis status, evidence and the next step |
 
-[Флаг в конфигурации H1](../swe_bench/H1.yaml) равен `false`, [в H2](../swe_bench/H2.yaml) — `true`. Флаг `improved_autosaddler_v2` включает сразу все три изменения. [prompts.py](prompts.py) формирует запросы, [adaptive_memory.py](adaptive_memory.py) сохраняет и отбирает записи. Пример реальных данных есть в [журнале SWE-H2](../../results/swe_bench/search/H2/improved-journal.json).
+The `improved_autosaddler_v2` flag controls all three changes. It is `false` in [H1](../swe_bench/H1.yaml) and `true` in [H2](../swe_bench/H2.yaml). [prompts.py](prompts.py) builds requests. [adaptive_memory.py](adaptive_memory.py) stores and selects entries. See the [SWE-H2 journal](../../results/swe_bench/search/H2/improved-journal.json) for an example from the experiment.
 
-## Как проверить различия без вызовов моделей
+## Check the differences offline
 
-Установите [зависимости и патч](../README.md#тесты-без-вызовов-моделей). Из каталога `src` запустите оба режима.
+Install the [dependencies and patch](../README.md#offline-tests). Run both configurations from `src`.
 
 ```sh
 PYTHONPATH="$PWD:$PWD/../third_party/AutoSaddler/src" python -m pytest -v \
   experiments/autosaddler_reproduction/tests/test_complete_protocol.py -k test_optimizer_modes
 ```
 
-[Тест](../experiments/autosaddler_reproduction/tests/test_complete_protocol.py) берёт настройки промптов из H1.yaml и H2.yaml. В каждом режиме AutoSaddler выполняет две итерации на синтетической задаче с заданными ответами моделей. При второй диагностике H2 получает запись о первой правке. В H1 дополнительного журнала нет.
+The [protocol test](../experiments/autosaddler_reproduction/tests/test_complete_protocol.py) loads prompt settings from H1.yaml and H2.yaml. Each configuration runs two AutoSaddler iterations on a synthetic task with fixed model responses. At the second diagnosis, H2 receives a record of the first change. H1 has no additional journal.
 
-[Отдельный тест](../experiments/autosaddler_reproduction/tests/test_improved_memory.py) проверяет, попадает ли отклонённая попытка в следующий запрос и какую оценку гипотезы должен вернуть оптимизатор.
+A [separate test](../experiments/autosaddler_reproduction/tests/test_improved_memory.py) checks whether the next prompt includes a rejected attempt and how the optimizer should assess the hypothesis.

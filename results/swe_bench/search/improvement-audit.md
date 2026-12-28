@@ -1,40 +1,42 @@
-# Какие правки перенеслись на новые задачи
+# Which changes transferred to unseen tasks?
 
-Здесь разобран первый прогон SWE-bench Pro. [Все три прогона SWE-bench Pro](../).
+[![Русский](../../../docs/ru.svg)](improvement-audit.ru.md)
 
-Оба варианта AutoSaddler могли менять код OpenCode. H1 сохранял текстовые выводы прошлых итераций. В H2 оптимизатор дополнительно получал до четырёх записей с гипотезами, затронутыми файлами и результатами по задачам. Он проверял, какой участок кода выполнялся при сбое, и отмечал, достаточно ли данных для вывода о причине.
+This analysis covers the first SWE-bench Pro repeat. See [all three SWE-bench Pro repeats](../).
 
-## Поиск
+Both AutoSaddler variants could edit OpenCode. H1 retained written lessons from earlier iterations. H2 also received up to four records with hypotheses, affected files and per-task results. It checked which code ran during a failure and recorded whether the evidence supported a causal explanation.
 
-На каждой итерации оптимизатор сравнивал патч с родительской версией на одних и тех же восьми задачах. Только при строгом росте числа решений патч проходил проверку на 16 задачах. В таблице указан счёт до и после правки. Нумерация совпадает с [журналом H2](H2/improved-journal.json).
+## Search
 
-| Итерация | H1 | H2 |
+Each iteration compared a patch with its parent on the same eight tasks. Only patches that increased the number of solved tasks advanced to validation on 16 tasks. The table shows scores before and after each change. Iterations follow the [H2 journal](H2/improved-journal.json).
+
+| Iteration | H1 | H2 |
 |---:|---|---|
-| 0 | Инструкции по проверке тестов, 4 → 3 | Напоминание о продолжении и предупреждение о правке тестов, 5 → 5 |
-| 1 | Самопроверка в цикле агента, 4 → 2 | **Сохранение напоминания в базе данных, 2 → 3** |
-| 2 | Поиск через ripgrep, 6 → 6 | **Запрет правок существующих тестов, 6 → 7** |
-| 3 | **Сохранение условия задачи при сжатии контекста, 3 → 4** | Имена упавших тестов в подсказке, 3 → 3 |
-| 4 | **Редактирование и проверка тестов, 2 → 3** | Напоминание о проверке после правки, 3 → 2 |
-| 5 | **Исполнение команд оболочки, 5 → 7** | Изменение инструкций, 6 → 3 |
+| 0 | Test verification instructions, 4 → 3 | Reminder to continue and test edit warning, 5 → 5 |
+| 1 | Self-check in the agent loop, 4 → 2 | **Save reminder to the database, 2 → 3** |
+| 2 | Search with ripgrep, 6 → 6 | **Block edits to existing tests, 6 → 7** |
+| 3 | **Preserve task description during context compaction, 3 → 4** | Include failing test names in the prompt, 3 → 3 |
+| 4 | **Edit and verify tests, 2 → 3** | Remind the agent to verify edits, 3 → 2 |
+| 5 | **Run shell commands, 5 → 7** | Revise instructions, 6 → 3 |
 
-Лучший H1 решил 5 из 16 проверочных задач. В H2 версия [fa214efe](H2/candidate-patches/fa214efe0698.patch) и исходный OpenCode решили по 4 из 16. Версия [746b78ff](H2/candidate-patches/746b78ffd015.patch) с запретом правок тестов решила 3 из 16.
+The best H1 solved 5 of 16 validation tasks. H2 version [fa214efe](H2/candidate-patches/fa214efe0698.patch) and the original OpenCode both solved 4 of 16. Version [746b78ff](H2/candidate-patches/746b78ffd015.patch), which blocked test edits, solved 3 of 16.
 
-При равенстве оценок алгоритм оставил исходную версию. К моменту выбора альтернативного кандидата были известны три тестовых результата исходной версии. В [таблицу](paired-40.csv) вошли только 40 отдельных запусков H2 с патчем fa214efe. В этом патче есть предупреждение о правке тестов, запрета нет.
+The algorithm retained the original version on a tie. Three baseline test results were known when we selected the alternative candidate. The [table](paired-40.csv) includes only the 40 separate H2 runs with patch fa214efe. This patch warns about test edits but allows them.
 
-## Поведение агента
+## Agent behavior
 
-- **Продолжение работы.** Иногда агент завершал задачу после чтения кода без единой правки. Первое напоминание оставалось в памяти процесса, а OpenCode перечитывал историю из базы данных. На следующей итерации GLM-5.3 добавила сохранение сообщения в базу. Напоминание появилось в двух тестовых задачах. Одну решили обе версии H0 и H2, другую обе не решили.
-- **Изменение тестов.** После редактирования тестовых файлов Qwen3.7 Plus получала предупреждение, что проверка использует исходные тесты. В [журналах](counts.csv) оно встречается в 27 задачах из 40 и повторяется в 17. Повтор сам по себе не указывает на ошибку решения.
-- **Оценка причины.** Во всех шести разборах GLM-5.3 оставила статус `uncertain`. В пяти случаях основанием служили только баллы, в одном оптимизатор также проследил путь выполнения кода.
+- **Continuing work.** The agent sometimes stopped after reading code without making edits. The first reminder stayed in process memory while OpenCode reloaded history from the database. In the next iteration, GLM-5.3 saved the message to the database. The reminder appeared on two test tasks. H0 and H2 both solved one and both failed the other.
+- **Editing tests.** After editing test files, Qwen3.7 Plus received a warning that evaluation uses the original tests. The [logs](counts.csv) show warnings on 27 of 40 tasks and repeated warnings on 17. Repetition alone does not imply an incorrect solution.
+- **Assessing causes.** GLM-5.3 marked all six reviews as `uncertain`. Five relied on scores alone. In one, the optimizer also traced the code path.
 
-## Итог по проектам
+## Results by project
 
-| Проект | Задач | H0 | H1 | H2, альтернативный |
+| Project | Tasks | H0 | H1 | Alternative H2 |
 |---|---:|---:|---:|---:|
 | Ansible | 17 | 8 | 10 | 10 |
 | Element Web | 13 | 5 | 3 | 7 |
 | Flipt | 10 | 3 | 2 | 2 |
 
-Относительно H0 альтернативный H2 решил на две задачи больше в Ansible и в Element Web, на одну меньше во Flipt. В 17 задачах не справился ни один вариант.
+Compared with H0, the alternative H2 solved two more tasks each on Ansible and Element Web and one fewer on Flipt. All variants failed on 17 tasks.
 
-Каждый поиск проводился один раз. Журнал и инструкции по исправлению инструментов менялись одновременно. Поэтому [парные оценки](analysis.json) характеризуют конкретные версии агента. Для проверки вклада журнала нужен отдельный вариант только с этим изменением и независимые повторы поиска.
+We ran each search once and changed the journal and tool repair instructions together. The [paired scores](analysis.json) therefore describe these specific agent versions. Isolating the journal’s contribution would require a variant that changes only the journal and independent search repeats.

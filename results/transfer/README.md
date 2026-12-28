@@ -1,27 +1,29 @@
-# Перекрёстная проверка
+# Transfer tests
 
-Каждую из четырёх версий OpenCode без дообучения и повторной оптимизации проверили на другом бенчмарке. В каждом CSV одна строка содержит две бинарные оценки для одной задачи в одном повторе. Всего 480 новых оценок. Базовый H0 взят из [исходных тестов](../summary.json).
+[![Русский](../../docs/ru.svg)](README.ru.md)
 
-| Перенос | Версия | Решено из 40 за каждый повтор | Всего | Разница с архивным H0 |
+We tested each of the four OpenCode versions on the other benchmark without further training or optimization. Each CSV row contains two binary scores for the same task and repeat. We collected 480 new scores and used H0 from the [original tests](../summary.json).
+
+| Transfer | Version | Solved per repeat out of 40 | Total | Difference from archived H0 |
 |---|---|---|---|---|
-| [Terminal → SWE](terminal_to_swe.csv) | TB-H1 | 23, 20, 21 | 64/120 | +10,00 п. п. |
-| Terminal → SWE | TB-H2 | 19, 17, 22 | 58/120 | +5,00 п. п. |
-| [SWE → Terminal](swe_to_terminal.csv) | SWE-H1 | 15, 14, 18 | 47/120 | −7,50 п. п. |
-| SWE → Terminal | SWE-H2 | 17, 22, 14 | 53/120 | −2,50 п. п. |
+| [Terminal → SWE](terminal_to_swe.csv) | TB-H1 | 23, 20, 21 | 64/120 | +10.00 pp |
+| Terminal → SWE | TB-H2 | 19, 17, 22 | 58/120 | +5.00 pp |
+| [SWE → Terminal](swe_to_terminal.csv) | SWE-H1 | 15, 14, 18 | 47/120 | −7.50 pp |
+| SWE → Terminal | SWE-H2 | 17, 22, 14 | 53/120 | −2.50 pp |
 
-## Как проверяли
+## How we checked the data
 
-- Для Terminal → SWE сверили идентификаторы [версий Terminal](../terminal_bench/plan.json) и все 240 оценок с планом. По ID задачи и номеру повтора сопоставили результаты с H0. TB-H1 выиграл 15 пар и проиграл 3. Для разницы долей 95% интервал составил от +4,17 до +16,67 п. п.
-- Для SWE → Terminal сверили все 240 оценок с записями виртуальной машины. По времени завершения, харнесу и номеру повтора нашли исходный ID для каждой из 40 задач. Дополнительно проверили версию, попытку и оценку. В паре с H0 у SWE-H1 восемь побед и 17 поражений, у SWE-H2 десять побед и 13 поражений.
-- H0 запускали раньше. При переносе на Terminal после 34 задач изменились условия запуска. Номер повтора не означает общий seed. Интервалы описывают разброс по задачам для фиксированных версий.
+- For Terminal → SWE, we checked the [Terminal version IDs](../terminal_bench/plan.json) and all 240 scores against the plan. We matched results to H0 by task ID and repeat number. TB-H1 won 15 pairs and lost 3. The 95% interval for the difference in success rates was +4.17 to +16.67 percentage points.
+- For SWE → Terminal, we checked all 240 scores against VM records. We recovered the original ID of each of the 40 tasks using completion time, harness and repeat number. We also checked the version, attempt and score. Against H0, SWE-H1 had eight wins and 17 losses, and SWE-H2 had ten wins and 13 losses.
+- The H0 runs took place earlier. During transfer to Terminal, the run conditions changed after 34 tasks. Matching repeat numbers do not imply a shared seed. The intervals describe variation across tasks for fixed versions.
 
-## Статистическая проверка
+## Statistical analysis
 
-Для каждой задачи суммируем три результата харнеса. [Точный парный тест](../../src/evaluation/comparisons.py) перебирает возможные знаки разностей этих сумм. Поправку Холма применяем отдельно к шести сравнениям внутри исходных наборов и к 14 сравнениям с участием перенесённых версий.
+For each task we sum the three outcomes per harness. The [exact paired test](../../src/evaluation/comparisons.py) enumerates the possible signs of the differences between these sums. We apply the Holm correction separately to the six comparisons on the original benchmarks and the 14 comparisons involving transferred versions.
 
-В [таблице проверок](comparisons.json) первое слово обозначает тестовый набор. H1 и H2 без префикса получены на этом наборе. Для Terminal разность H2 − H1 составила −8,33 п. п. Точечный бутстрэп-интервал не включает ноль, но в парном тесте p = 0,063, после поправки p = 0,379. Ни одно из 20 сравнений не достигло порога 0,05 после поправки.
+In the [test results](comparisons.json), the first word identifies the test benchmark. Unprefixed H1 and H2 were optimized on that benchmark. On Terminal, H2 − H1 was −8.33 percentage points. The pointwise bootstrap interval excludes zero, but the paired test gave p = 0.063 and adjusted p = 0.379. None of the 20 comparisons reached the 0.05 threshold after correction.
 
-Из корня проекта запустите `python3 verify_results.py`. Для пересчёта достаточно опубликованных CSV. Если у вас есть оба исходных экспорта, можно проверить и восстановление ID.
+Run `python3 verify_results.py` from the repository root. The published CSV files are sufficient to recompute the results. If you have both original exports, you can also check task ID recovery.
 
 ```sh
 python3 -m src.evaluation.map_terminal swe-to-terminal40-scores.csv vm_metadata.json > joined.csv

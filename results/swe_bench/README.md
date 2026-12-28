@@ -1,69 +1,71 @@
 # SWE-bench Pro
 
-[Terminal-Bench 2](../terminal_bench/) · [Перекрёстная проверка](../transfer/)
+[![Русский](../../docs/ru.svg)](README.ru.md)
 
-Для H1 и H2 на SWE-bench Pro провели по одному поиску из шести итераций. На каждой итерации сравнивали новую и предыдущую версии на восьми одинаковых задачах. Для принятия требовался рост числа решённых задач. Принятые версии проверяли на 16 других задачах.
+[Terminal-Bench 2](../terminal_bench/) · [Transfer tests](../transfer/)
 
-| Поиск | Принято | Лучше предшественника на проверке | Так же | Хуже |
+We ran one six-iteration search each for H1 and H2 on SWE-bench Pro. Each iteration compared the candidate and its parent on the same eight tasks. A candidate had to solve more tasks to advance to validation on 16 other tasks.
+
+| Search | Accepted | Better than parent on validation | Tied | Worse |
 |---|---:|---:|---:|---:|
 | SWE-bench Pro, H1 | 3 | 2 | 0 | 1 |
 | SWE-bench Pro, H2 | 2 | 0 | 1 | 1 |
-| Всего | 5 | 2 | 1 | 2 |
+| Total | 5 | 2 | 1 | 2 |
 
-## SWE-bench Pro
+## How the patches worked
 
-**H1 возвращал исходное условие после сжатия контекста.** В журнале qutebrowser сохранились два ответа диагностики. [Кандидат №3](search/H1/candidate-patches/0e3d5ac260d0.patch) изменил только восстановление текста. Результат вырос с 20/21 до 21/21. На вход рефлексии попало описание защиты тестов, и GLM-5.3 объяснила выигрыш этой правкой. Защита появилась лишь у №4. Проверяющий скрипт сохранил правильные оценки, на проверке №3 получил 5/16, №4 получил 3/16.
+**H1 restored the original task description after context compaction.** The qutebrowser log contains two diagnostic responses. [Candidate 3](search/H1/candidate-patches/0e3d5ac260d0.patch) changed only how the text was restored. Its score rose from 20/21 to 21/21. GLM-5.3 received a description of test protection during reflection and credited it for the improvement. Only candidate 4 introduced that protection. The verifier recorded the correct validation scores, 5/16 for candidate 3 and 3/16 for candidate 4.
 
-В тесте H1 восстанавливал условие в 101 из 120 запусков. В задаче Ansible о сборке коллекции H1 трижды прошёл 61/61, а H0 дважды получил 56/61. Вклад восстановления текста в этот выигрыш отдельно не измеряли.
+H1 restored the description in 101 of 120 test runs. On an Ansible task involving a collection build, H1 passed 61/61 checks three times, while H0 scored 56/61 twice. We did not isolate the contribution of restoring the description.
 
-**H2 вернулся к отклонённой идее.** На Vuls агент сделал 45 вызовов инструментов, завершил работу без правок и получил 0/7. У кандидата №0 напоминание оставалось в памяти процесса и терялось при чтении истории из базы. Итог не изменился (5/8), и кандидат остался в [журнале](search/H2/improved-journal.json).
+**H2 revisited a rejected idea.** On Vuls, the agent made 45 tool calls, stopped without editing any files and scored 0/7. Candidate 0 kept a reminder in process memory, so it disappeared when OpenCode reloaded history from the database. The score stayed at 5/8 and the [journal](search/H2/improved-journal.json) retained the attempt.
 
-Следующая версия [№1](search/H2/candidate-patches/fa214efe0698.patch) сохраняла напоминание в базе. На другой восьмёрке счёт вырос с 2/8 до 3/8. На проверке №1 сравнялся с H0 (4/16). Штатный отбор сохранил H0. Для отдельной оценки №1 выбрали после просмотра трёх результатов исходной версии. Эти три оценки исключены из итоговой таблицы.
+[Candidate 1](search/H2/candidate-patches/fa214efe0698.patch) saved the reminder to the database. On a different batch of eight tasks, the score rose from 2/8 to 3/8. Candidate 1 tied H0 on validation (4/16). Automatic selection kept H0. We selected candidate 1 for separate evaluation after seeing three baseline results. The final table excludes those three scores.
 
-- На Flipt агент после напоминания начал править код и прошёл 2/2. H0 тоже прошёл 2/2. На трёх прогонах напоминание появлялось в 11 запусках. В трёх случаях оно предшествовало первой правке. Из этих трёх агент решил задачу только на Flipt. В остальных восьми запусках до напоминания уже были правки.
-- На обучении выигрыш дал Element Web (18/26 → 26/26). В первом разборе GLM оставила причину неопределённой, позже связала результат с напоминанием. В журнале этой задачи дополнительный ход не зафиксирован. В пяти из шести разборов H2 на SWE модель опиралась только на баллы.
-- [Кандидат №2](search/H2/candidate-patches/746b78ffd015.patch) блокировал запись в существующие тесты. В восьми парах он предотвратил правку, которую внёс предшественник. В семи балл остался прежним. На Vuls результат вырос с 1/2 до 2/2. №2 набрал 3/16 на проверке и в тест не вошёл.
+- On Flipt, the agent started editing code after the reminder and passed 2/2 checks. H0 also passed 2/2. Across three repeats the reminder appeared in 11 runs. It preceded the first edit in three of them. Of those three, only Flipt was solved. In the other eight runs, the agent had already made edits.
+- Element Web accounted for the training gain (18/26 → 26/26). GLM initially marked the cause as uncertain and later credited the reminder. The task log shows no extra turn. In five of six H2 reviews on SWE, the model relied solely on scores.
+- [Candidate 2](search/H2/candidate-patches/746b78ffd015.patch) blocked writes to existing tests. In eight paired runs, it prevented an edit that its parent made. Seven scores stayed the same. On Vuls, the score rose from 1/2 to 2/2. Candidate 2 scored 3/16 on validation and did not advance to testing.
 
-## Где агент решил задачу после срабатывания
+## Successful runs after a mechanism triggered
 
-В [таблице действий](events.csv) указано число событий по каждой из 40 задач в каждом прогоне. Восстановление условия относится к H1, предупреждение и напоминание — к H2. Данные взяты из трасс и журналов OpenCode итоговых запусков. Для третьего прогона H2 проверены все 40 журналов по событию `zero-progress steer`.
+The [event table](events.csv) counts events for each of the 40 tasks in each repeat. H1 restored the task description. H2 issued warnings and reminders. We used traces and OpenCode logs from final runs. For the third H2 repeat, we checked all 40 logs for the `zero-progress steer` event.
 
-| Механизм | Запусков со срабатыванием | Из них решено | Решено при неудаче H0 | Не решено при успехе H0 |
+| Mechanism | Runs triggered | Solved when triggered | Solved when H0 failed | Failed when H0 solved |
 |---|---:|---:|---:|---:|
-| Возврат условия H1 | 101/120 | 42/101 (41,6%) | 11 | 7 |
-| Хотя бы одна правка H2 | 70/120 | 29/70 (41,4%) | 8 | 5 |
-| Предупреждение о тестах H2 | 65/120 | 27/65 (41,5%) | 8 | 3 |
-| Напоминание продолжить работу H2 | 11/120 | 4/11 (36,4%) | 0 | 2 |
+| H1 restored task description | 101/120 | 42/101 (41.6%) | 11 | 7 |
+| Either H2 mechanism | 70/120 | 29/70 (41.4%) | 8 | 5 |
+| H2 test edit warning | 65/120 | 27/65 (41.5%) | 8 | 3 |
+| H2 reminder to continue | 11/120 | 4/11 (36.4%) | 0 | 2 |
 
-Сравнение с H0 относится к той же задаче в том же прогоне. Шесть запусков H2 содержат оба события. Для общей строки каждый запуск учтён один раз. Срабатывание механизма и успешное решение в одном запуске не устанавливают причинную связь.
+Each comparison uses H0 on the same task and repeat. Six H2 runs contained both events and count once in the combined row. A trigger and a successful outcome in the same run do not establish causation.
 
-- **H1.** Из 42 успешных запусков в 31 справился и H0. В 11 случаях на девяти разных задачах выиграл H1. В восьми из этих 11 агент после восстановления условия ещё правил файлы вне тестов. В третьем прогоне Ansible `d2f8099` после восстановления было восемь таких правок и шесть запусков тестов. Итог H1 — 61/61, у H0 — 56/61.
-- **H2.** В первом прогоне Element Web `9bf7796` агент прошёл 88/88, у H0 — 85/88. Предупреждение появилось после последних правок рабочего кода. На Flipt `e42da21` после напоминания агент перешёл к первой правке через 24,7 секунды и прошёл 2/2. Исходная версия тоже прошла обе проверки.
+- **H1.** H0 also succeeded in 31 of the 42 successful runs. H1 alone succeeded in 11 runs across nine tasks. In eight of those 11 runs, the agent edited files outside the tests after restoring the description. In the third repeat of Ansible `d2f8099`, it made eight such edits and ran tests six times after restoration. H1 scored 61/61 and H0 scored 56/61.
+- **H2.** In the first repeat of Element Web `9bf7796`, the agent passed 88/88 checks, compared with 85/88 for H0. The warning appeared after the last production code edits. On Flipt `e42da21`, the agent made its first edit 24.7 seconds after the reminder and passed 2/2 checks. The baseline also passed both checks.
 
-## Повторяющиеся ошибки Qwen3.7 Plus в H2
+## Recurring Qwen3.7 Plus errors in H2
 
-| Наблюдение | Что повторилось |
+| Observation | Evidence |
 |---|---|
-| Правка тестов после предупреждения | В 65 из 120 сессий SWE появилось предупреждение. В 27 из них агент снова изменил тот же файл. |
-| Пропуск требований к интерфейсу | В двух задачах Element Web не хватало именованного экспорта компонента или хука. У `923ad43` прошли 42/44 проверки, у `72a8f8f` прошли 215/217. |
-| Пустые значения | В Ansible на `d2f8099` дважды не прошли те же пять проверок пустого манифеста. На `ea04e00` дважды не сработала проверка двух пустых строк. |
+| Editing tests after a warning | Warnings appeared in 65 of 120 SWE sessions. In 27 of those, the agent edited the same file again. |
+| Missing interface requirements | Two Element Web tasks lacked a named export for a component or hook. Task `923ad43` passed 42/44 checks and `72a8f8f` passed 215/217. |
+| Empty values | On Ansible `d2f8099`, the same five empty manifest checks failed twice. On `ea04e00`, the check for two empty strings failed twice. |
 
-## Устойчивость результата
+## Robustness
 
-Сравнивали версии на одной задаче в одном прогоне. Для парного бутстрэпа 25 000 раз выбирали с возвращением 40 задач, сохраняя все три повтора каждой задачи вместе. Начальное значение генератора 20261207.
+We paired versions by task and repeat. For the paired bootstrap, we sampled 40 tasks with replacement 25,000 times, keeping all three repeats of each task together. The random seed was 20261207.
 
-| Бенчмарк | Пара | Победы | Потери | Разница, п. п. | 95% ДИ, п. п. |
+| Benchmark | Pair | Wins | Losses | Difference (pp) | 95% CI (pp) |
 |---|---|---:|---:|---:|---:|
-| SWE-bench Pro | H1 − H0 | 12 | 7 | +4,17 | −1,67 … +10,00 |
-| SWE-bench Pro | H2 − H0 | 13 | 10 | +2,50 | −4,17 … +9,17 |
-| SWE-bench Pro | H2 − H1 | 10 | 12 | −1,67 | −8,33 … +5,00 |
+| SWE-bench Pro | H1 − H0 | 12 | 7 | +4.17 | −1.67 … +10.00 |
+| SWE-bench Pro | H2 − H0 | 13 | 10 | +2.50 | −4.17 … +9.17 |
+| SWE-bench Pro | H2 − H1 | 10 | 12 | −1.67 | −8.33 … +5.00 |
 
-На SWE разница H2 с H1 составила +3 решения на Element Web, −4 на Ansible и −1 на Flipt.
+The difference in successful runs between H2 and H1 was +3 on Element Web, −4 on Ansible and −1 on Flipt.
 
-Интервалы описывают выбранные версии без поправки на множественные сравнения. Повторяли только тестирование. Состав патчей различался. Изолированный эффект журнала не измеряли.
+The intervals describe the selected versions without adjustment for multiple comparisons. We repeated only the tests. The patches differed, so we did not isolate the effect of the journal.
 
-## Данные
+## Data
 
-- [Итоговые запуски](runs.csv) и [сводка](../summary.json). Балл задаёт официальный проверяющий скрипт. Пустые счётчики означают отсутствие данных. Для токенов взяты только совпадающие пары «задача и повтор» с полными данными у всех трёх версий.
-- [План SWE](search/plan.json) и [конфигурации поиска](../../src/swe_bench/). Первый прогон включён в полную таблицу один раз.
-- [Проверка](../../verify_results.py) пересчитывает баллы, парные сравнения и токены. Наблюдения о поведении взяты из журналов поиска и тестовых сессий. Полные трассы и данные учётных записей не публикуются.
+- [Final runs](runs.csv) and [summary](../summary.json). The official verifier assigns scores. Blank counters indicate missing data. Token comparisons use only task and repeat pairs with complete data for all three versions.
+- [SWE plan](search/plan.json) and [search configurations](../../src/swe_bench/). The full table includes the first repeat once.
+- The [verification script](../../verify_results.py) recomputes scores, paired comparisons and token totals. Behavioral observations come from search and test logs. Full traces and account details are private.

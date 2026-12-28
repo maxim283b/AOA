@@ -1,11 +1,13 @@
 # Terminal-Bench 2
 
-[Параметры H1 и H2](protocol.json) взяты из конфигураций двух запусков поиска. В каждой серии было 24 задачи для поиска, 16 для валидации и 40 для теста.
+[![Русский](../../docs/ru.svg)](README.ru.md)
 
-[Адаптер](adapter.py) связывает OpenCode с Harbor. [Предварительная проверка](preflight.py) работает на малой выборке из 4, 3 и 5 задач. Облачное окружение основной серии в репозиторий не входит.
+The [H1 and H2 settings](protocol.json) come from the two search configurations. Each search used 24 tasks for optimization, 16 for validation and 40 for testing.
 
-В [оценках поиска](../../results/terminal_bench/search_scores.csv) задачи заменены постоянными номерами внутри каждой выборки. Шаг 0 — H0, шаги 1–6 — кандидаты. На валидацию проходили изменения, с которыми агент решил не меньше задач, чем с родительской версией. При равенстве на валидации выбирали более позднюю версию.
+The [adapter](adapter.py) connects OpenCode to Harbor. The [preflight check](preflight.py) uses a smaller split of 4, 3 and 5 tasks. The repository excludes the cloud environment used for the main runs.
 
-[Пересчёт](../evaluation/search.py) сверяет допуск к валидации (`to_val`) и выбор для теста (`tested`) с [таблицей отбора](../../results/terminal_bench/iterations.csv). Для H1 выбрали шаг 4, для H2 — шаг 5.
+The [search scores](../../results/terminal_bench/search_scores.csv) use stable task numbers within each split. Step 0 is H0 and steps 1–6 are candidates. Candidates advanced to validation if they solved at least as many tasks as their parent. Validation ties favored the later version.
 
-Из корня репозитория выполните `python3 verify_results.py`, чтобы проверить [результаты](../../results/terminal_bench/) по сохранённым оценкам.
+The [verification script](../evaluation/search.py) checks validation eligibility (`to_val`) and test selection (`tested`) against the [selection table](../../results/terminal_bench/iterations.csv). The search selected step 4 for H1 and step 5 for H2.
+
+Run `python3 verify_results.py` from the repository root to check the [results](../../results/terminal_bench/) against the saved scores.

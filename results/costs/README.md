@@ -1,7 +1,9 @@
-# Стоимость четырёх поисков
+# Cost of the four searches
 
-[Поэтапные данные](stages.csv) собраны из квитанций API. Шаг 0 обозначает валидацию H0, шаги 1–6 соответствуют таблицам отбора [SWE](../swe_bench/iterations.csv) и [Terminal](../terminal_bench/iterations.csv). Включены поиск и валидация без сбоев, итоговых тестов и аренды машины.
+[![Русский](../../docs/ru.svg)](README.ru.md)
 
-Команда `python3 verify_results.py` сверяет состав этапов с отбором кандидатов и складывает входные токены, запись и чтение кеша и выход. Расходы в долларах взяты по тарифам на момент запусков с учётом кеширования. Суммы округляются после сложения. Стоимость подписок и списания с личного баланса в таблицу не входят.
+The [stage totals](stages.csv) come from API receipts. Step 0 covers H0 validation. Steps 1–6 follow the selection tables for [SWE](../swe_bench/iterations.csv) and [Terminal](../terminal_bench/iterations.csv). Totals cover search and validation, excluding failed calls, final tests and machine rental.
 
-[Итог](summary.json) по четырём поискам составил 360 261 486 токенов и 63,01 доллара. У H2 на 2,8% меньше токенов и на 5,3% больше расходов, чем у H1. Цена зависит от модели и категории токенов. По агрегатам можно проверить суммы, для проверки тарификации каждого запроса нужны исходные квитанции.
+Run `python3 verify_results.py` to check the stages against candidate selection and sum input, cache write, cache read and output tokens. We used the API rates in effect at the time, including cache pricing, and rounded after summing. The table excludes subscription fees and personal balance charges.
+
+The [four searches](summary.json) used 360,261,486 tokens and cost $63.01. H2 used 2.8% fewer tokens than H1 but cost 5.3% more. Rates vary by model and token category. The aggregates let you verify totals. Checking individual charges requires the original receipts.
