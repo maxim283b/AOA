@@ -65,5 +65,5 @@ scenario:
   type: shared_opencode
 schema_version: autosaddler/v2
 storage:
-  run_root: "/Users/maksi/Documents/ChatGPT/\u043D\u0438\u0440/swe/results/autosaddler_reproduction/improved_v2_runs"
+  run_root: ../results/autosaddler_reproduction/improved_v2_runs
   type: local

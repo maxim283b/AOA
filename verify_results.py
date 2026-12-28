@@ -7,6 +7,7 @@ from pathlib import Path
 
 from swe.improved_v2.export_counts import LABELS
 from swe.improved_v2.paired import compare
+from swe.improved_v2.prepare_plan import verify_plan
 from swe.improved_v2.repeats import VARIANTS, analyze, summarize_events
 
 ROOT = Path(__file__).resolve().parent
@@ -25,9 +26,7 @@ def read_csv(path):
 
 
 def check_split(manifest, tasks):
-    groups = [manifest[key] for key in ("train", "development", "test")]
-    if [len(group) for group in groups] != [24, 16, 40] or len(set().union(*groups)) != 80:
-        raise ValueError("Expected 24/16/40 distinct tasks")
+    verify_plan(manifest)
     if len(tasks) != 40 or set(tasks) != set(manifest["test"]):
         raise ValueError("Test plan differs from manifest")
     if set(tasks).intersection(manifest["previously_exposed_test_ids"]):

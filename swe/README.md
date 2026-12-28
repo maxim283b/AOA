@@ -60,7 +60,9 @@ docker build --platform linux/amd64 -t nir-optimizer swe/operator_assets/jsonsch
 docker image inspect --format '{{.Id}}' nir-optimizer
 ```
 
-Для нового поиска используйте отдельную копию проекта. Подготовьте исходники H0 в `tbv7/experiments/autosaddler_reproduction/harness_seed`, SDK в `swe/third_party/opencode-plugin-sdk-1.19.5-linux` и корпус в `third_party/experiment_data/swe_bench_pro_v1.jsonl`. Заполните локальный `swe/fullsource/host-lock.json` и задайте `storage.run_root` в обоих YAML. Для выбора рабочего пространства через монитор служит переменная `AUTOSADDLER_OPENCODE_ORGS`.
+Проверка `python3 swe/improved_v2/prepare_plan.py` восстанавливает разбиение из опубликованного набора 80 задач и списка трёх исключений. Она не меняет файлы.
+
+Для нового поиска используйте отдельную копию проекта. Подготовьте исходники H0 в `tbv7/experiments/autosaddler_reproduction/harness_seed`, SDK в `swe/third_party/opencode-plugin-sdk-1.19.5-linux` и корпус в `third_party/experiment_data/swe_bench_pro_v1.jsonl`. Заполните локальный `swe/fullsource/host-lock.json`. Пути в обоих YAML заданы относительно каталога `swe/improved_v2`. Для выбора рабочего пространства через монитор служит переменная `AUTOSADDLER_OPENCODE_ORGS`.
 
 В новой копии сохраните исходный `freeze.json` отдельно перед созданием собственного плана. После подготовки окружения из каталога `swe` выполните команды ниже. Последняя запускает платные обращения к моделям.
 
