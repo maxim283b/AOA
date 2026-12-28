@@ -70,7 +70,11 @@ def analyze(rows, tasks, ids):
     return results
 
 
-def summarize_events(rows, events):
+SWE_EVENTS = {"restored": "H1", "warnings": "H2", "reminders": "H2"}
+TERMINAL_EVENTS = {"reread": "H1", "self_check": "H2"}
+
+
+def summarize_events(rows, events, mechanisms=SWE_EVENTS):
     """Count sessions once, even when multiple messages appear in a session."""
     scores = {(r["task_id"], r["repeat"], r["variant"]): int(r["score"]) for r in rows}
     keys = {(t, r) for t, r, _ in scores}
@@ -82,14 +86,17 @@ def summarize_events(rows, events):
     counts = {}
     for event in events:
         key = event["task_id"], event["repeat"]
-        if not all(event[k].isdecimal() for k in ("restored", "warnings", "reminders")):
+        if not all(event.get(k, "").isdecimal() for k in mechanisms):
             raise ValueError("Missing or invalid event counter")
-        counts[key] = {k: int(event[k]) for k in ("restored", "warnings", "reminders")}
-        counts[key]["either"] = counts[key]["warnings"] + counts[key]["reminders"]
+        counts[key] = {k: int(event[k]) for k in mechanisms}
+
+    if mechanisms == SWE_EVENTS:
+        for row in counts.values():
+            row["either"] = row["warnings"] + row["reminders"]
+        mechanisms = {**mechanisms, "either": "H2"}
 
     report = {}
-    for kind in ("restored", "warnings", "reminders", "either"):
-        variant = "H1" if kind == "restored" else "H2"
+    for kind, variant in mechanisms.items():
         active = [key for key, c in counts.items() if c[kind]]
         pairs = [(scores[t, r, variant], scores[t, r, "H0"]) for t, r in active]
         report[kind] = {

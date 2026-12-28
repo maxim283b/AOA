@@ -61,3 +61,18 @@ class EventsTest(unittest.TestCase):
         self.events[0]["reminders"] = ""
         with self.assertRaises(ValueError):
             summarize_events(self.rows, self.events)
+
+
+class TerminalResultsTest(unittest.TestCase):
+    def test_missing_usage_does_not_remove_test_outcomes(self):
+        report = full_report()["terminal_bench_2"]
+        self.assertEqual(report["H0"]["usage"]["runs"], 109)
+        self.assertEqual(report["H0"]["total_solved"], 56)
+        self.assertEqual(report["H0"]["usage"]["solved"], 54)
+
+    def test_prompt_events_are_distinct(self):
+        events = full_report()["terminal_bench_2"]["events"]
+        self.assertEqual(events["reread"]["runs"], 72)
+        self.assertEqual(events["reread"]["solved"], 23)
+        self.assertEqual(events["self_check"]["runs"], 86)
+        self.assertEqual(events["self_check"]["solved"], 47)

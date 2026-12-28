@@ -132,5 +132,113 @@
         "losses": 5
       }
     }
+  },
+  "terminal_bench_2": {
+    "H0": {
+      "solved": [
+        14,
+        23,
+        19
+      ],
+      "total_solved": 56,
+      "solved_every_time": 13,
+      "usage": {
+        "runs": 109,
+        "solved": 54,
+        "calls": 2362,
+        "input_tokens": 34127146,
+        "output_tokens": 2960019,
+        "total_tokens": 37087165
+      }
+    },
+    "H1": {
+      "solved": [
+        19,
+        20,
+        18
+      ],
+      "total_solved": 57,
+      "solved_every_time": 15,
+      "usage": {
+        "runs": 109,
+        "solved": 53,
+        "calls": 2352,
+        "input_tokens": 33924304,
+        "output_tokens": 3060376,
+        "total_tokens": 36984680
+      }
+    },
+    "H2": {
+      "solved": [
+        14,
+        16,
+        17
+      ],
+      "total_solved": 47,
+      "solved_every_time": 9,
+      "usage": {
+        "runs": 109,
+        "solved": 46,
+        "calls": 2881,
+        "input_tokens": 42635778,
+        "output_tokens": 3313431,
+        "total_tokens": 45949209
+      }
+    },
+    "H1-H0": {
+      "wins": 8,
+      "losses": 7,
+      "delta_pp": 0.83,
+      "ci95_pp": [
+        -5.83,
+        8.33
+      ]
+    },
+    "H2-H0": {
+      "wins": 6,
+      "losses": 15,
+      "delta_pp": -7.5,
+      "ci95_pp": [
+        -15.0,
+        0.0
+      ]
+    },
+    "H2-H1": {
+      "wins": 5,
+      "losses": 15,
+      "delta_pp": -8.33,
+      "ci95_pp": [
+        -15.83,
+        -0.83
+      ]
+    },
+    "events": {
+      "reread": {
+        "occurrences": 198,
+        "runs": 72,
+        "runs_by_repeat": [
+          25,
+          25,
+          22
+        ],
+        "tasks": 28,
+        "solved": 23,
+        "wins": 7,
+        "losses": 3
+      },
+      "self_check": {
+        "occurrences": 86,
+        "runs": 86,
+        "runs_by_repeat": [
+          31,
+          27,
+          28
+        ],
+        "tasks": 33,
+        "solved": 47,
+        "wins": 6,
+        "losses": 8
+      }
+    }
   }
 }
