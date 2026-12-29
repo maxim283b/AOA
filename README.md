@@ -6,6 +6,8 @@ What mistakes recur when a low-cost model explains a coding agent’s actions? W
 
 Qwen3.7 Plus worked on the tasks through [OpenCode](https://github.com/anomalyco/opencode). GLM-5.3 reviewed the attempts and proposed changes.
 
+Defense slides (in Russian) · [PDF](docs/presentation/AOA-NIR.pdf) · [PPTX](docs/presentation/AOA-NIR.pptx)
+
 ## Common reflection errors
 
 We found two types of errors across all four methods. In 12 responses, the model contradicted the evidence. In 16, it made a causal claim without enough support. One response had both errors, bringing the total to **27 of 107 responses**.
